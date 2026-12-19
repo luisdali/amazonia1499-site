@@ -1,0 +1,7 @@
+:root{--cream:#efe2c4;--ink:#1d1f2a;--uru:#b8321f;--yel:#f2c230;--ochre:#e0894a}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--cream);font:17px/1.55 "Nunito Sans",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px 22px 60px}h1,h2{font-family:"Lilita One",system-ui,sans-serif;font-weight:400;letter-spacing:.3px}
+h1{color:var(--yel);font-size:44px;margin:.2em 0}h2{color:var(--ochre);font-size:26px;margin:1.6em 0 .4em}h3{margin:1.2em 0 .3em}
+a{color:var(--yel)}.logo{width:180px;display:block;margin:0 auto 8px}.lead{font-size:20px}.en{opacity:.82}
+.band{background:var(--uru);padding:14px 18px;border-radius:4px 14px 6px 12px;margin:18px 0}nav{margin-top:40px;border-top:1px solid #3a3c48;padding-top:14px;font-size:15px}
+ul{padding-left:1.2em}li{margin:.25em 0}small{opacity:.7}
