@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-l="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amazônia 1499 novidades</title>
+<meta name="claude:search" content="Notas de atualização (patch notes) do Amazônia 1499, uma aldeia pré-colonial simulada ao vivo 24 horas por dia. Cada nota lista o que mudou para quem assiste: novas cenas, comportamentos, mecânicas e comandos do chat, em português e inglês. Página em tons de urucum e jenipapo, com o herói da lança e a letra A.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#efe2c4,#1d1f2a);--card:light-dark(#f7eed8,#262836);--ink:light-dark(#1d1f2a,#efe2c4);--mut:light-dark(#5b4a3a,#cfbf9c);
+ --red:light-dark(#b8321f,#e0583f);--rust:#7a2a1a;--amb:#c98a3a;--och:#cfa86e;--jen:#1d1f2a;--clay:#e6cfa0;--line:light-dark(#d9c39a,#3a3c4c);--pill:light-dark(#1d1f2a,#efe2c4);--pink:light-dark(#efe2c4,#1d1f2a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bricolage Grotesque",Inter,system-ui,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+img{max-width:100%}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1100px;margin-inline:auto}
+[data-l=pt] [lang=en],[data-l=en] [lang=pt]{display:none}
+
+/* top */
+header .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:center}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:clamp(18px,3vw,36px)}
+.brand{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:22px}
+.brand b{color:var(--red)}
+.lang{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.lang button{font:700 15px Inter,sans-serif;min-width:52px;min-height:40px;border:0;background:none;color:var(--ink);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lang button:focus-visible,.links a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+h1{font-size:clamp(38px,6vw,64px);font-weight:800}
+.sub{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:clamp(20px,2.4vw,26px);color:var(--red);margin:10px 0 0}
+.lead{max-width:56ch;margin:18px 0 0;color:var(--mut)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--pill);color:var(--pink);text-decoration:none;font-weight:700;font-size:15px}
+.links a.go{color:#efe2c4}
+.links a.go{background:var(--red)}
+.hero{position:relative;justify-self:center;width:min(100%,440px);aspect-ratio:1}
+.hero::before{content:"";position:absolute;inset:6% 4% 0;border-radius:50%;background:radial-gradient(circle,var(--rust) 1.4px,transparent 1.6px) 0 0/11px 11px;opacity:.35}
+.hero img{position:relative;display:block;width:100%;height:auto}
+
+/* river */
+.river{height:64px;background:var(--jen) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='64'%3E%3Cg fill='none' stroke='%23e6cfa0' stroke-linecap='round'%3E%3Cpath d='M12 18c8-5 16 5 24 0s16 5 24 0' stroke-width='2.4'/%3E%3Cpath d='M120 34c8-5 16 5 24 0s16 5 24 0s16 5 24 0' stroke-width='1.5'/%3E%3Cpath d='M40 50c8-5 16 5 24 0s16 5 24 0' stroke-width='1.5'/%3E%3Cpath d='M190 14c8-5 16 5 24 0s16 5 24 0' stroke-width='2.4'/%3E%3Cpath d='M208 52c8-5 16 5 24 0' stroke-width='2.4'/%3E%3C/g%3E%3C/svg%3E") 0 0/260px 64px repeat-x;border-top:6px solid var(--clay)}
+
+/* notes */
+main .wrap>h2{font-size:clamp(28px,4vw,40px);font-weight:800}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px}
+.toc a{flex:none;font-size:14px;font-weight:600;padding:6px 12px;border:1.5px solid var(--line);border-radius:999px;text-decoration:none}
+.note{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,34px);margin-top:22px}
+.note>header{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.num{font:800 15px "Bricolage Grotesque",sans-serif;color:#efe2c4;background:var(--red);border-radius:999px;padding:3px 12px}
+time{color:var(--mut);font-size:15px;font-weight:600}
+.note h3{width:100%;font-size:clamp(24px,3vw,32px);font-weight:800;margin-top:8px}
+.intro{margin:10px 0 0;max-width:68ch}
+.grp{margin-top:22px}
+.grp h4{display:inline-block;margin:0;font:700 15px Inter,sans-serif;color:#efe2c4;background:var(--jen);padding:4px 12px;border-radius:8px}
+.grp[data-k=cena] h4{background:var(--red)}.grp[data-k=jeito] h4{background:var(--rust)}.grp[data-k=regra] h4{background:var(--amb);color:var(--jen)}
+.grp[data-k=mundo] h4{background:var(--och);color:var(--jen)}.grp[data-k=chat] h4{background:var(--jen)}.grp[data-k=fix] h4{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.grp ul{margin:10px 0 0;padding-left:1.2em;max-width:70ch}
+.grp li{margin:6px 0}.grp li::marker{color:var(--red)}
+.empty{margin-top:22px;padding:clamp(22px,4vw,40px);border:2px dashed var(--line);border-radius:18px;text-align:center}
+.empty b{display:block;font:800 clamp(22px,3vw,28px)/1.1 "Bricolage Grotesque",sans-serif;margin-bottom:8px}
+main:has(.note) .empty{display:none}
+main:not(:has(.note)) .toc{display:none}
+
+/* join */
+.join{background:var(--jen);color:#efe2c4}
+.join .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px}
+.join h2{font-size:clamp(24px,3vw,30px);font-weight:800;color:#efe2c4}
+.join p{margin:8px 0 0;color:#e6cfa0}
+.join .vt{color:#efe2c4;font-weight:700}
+.join code{font:700 17px Inter,sans-serif;background:#b8321f;color:#efe2c4;padding:1px 8px;border-radius:6px}
+footer{padding:18px max(5vw,16px) 28px;background:var(--jen);color:#cfa86e;font-size:14px;text-align:center}
+@media(max-width:720px){header .wrap{grid-template-columns:minmax(0,1fr)}.hero{width:min(56%,260px);order:-1}}
+
+/* note 2 (v0.2): one column; title, then media, then text, then the launch/now lines */
+.ver{font:800 15px "Bricolage Grotesque",sans-serif;color:#efe2c4;background:var(--red);border-radius:999px;padding:3px 12px;letter-spacing:.02em}
+.nn{color:var(--mut);font-size:13px;font-weight:600}
+.n2 video,.n2 img{display:block;width:100%;height:auto;border-radius:10px;background:var(--jen)}
+.n2 .heroclip{margin:18px 0 0}
+.n2 .heroclip video{border-radius:14px;aspect-ratio:2.15/1;object-fit:cover}
+.gnav{display:flex;gap:8px;overflow-x:auto;padding:16px 0 2px}
+.gnav a{flex:none;font-size:14px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--pill);color:var(--pink);text-decoration:none}
+/* the big category headers, with a rule above */
+.n2 .grp{margin-top:72px;border-top:4px solid var(--rust);padding-top:18px;scroll-margin-top:24px}
+.n2 .grp>h4{display:block;background:none!important;padding:0;border:0;border-radius:0;font:800 clamp(34px,5vw,52px)/1 "Bricolage Grotesque",Inter,sans-serif;text-transform:uppercase;letter-spacing:-.01em;color:var(--red)!important}
+.n2 .grp>h4 .ix{display:block;font:800 15px Inter,sans-serif;letter-spacing:.12em;color:var(--amb);margin-bottom:8px}
+/* each item: a thin rule between items, none before the first */
+.it{padding:36px 0;scroll-margin-top:24px}
+.it+.it{border-top:1px solid color-mix(in srgb,var(--och) 40%,transparent)}
+.it h5{font:800 clamp(24px,2.8vw,28px)/1.1 "Bricolage Grotesque",Inter,sans-serif;margin:0 0 16px;color:var(--ink);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.it h5 .new{font:800 11px Inter,sans-serif;letter-spacing:.1em;color:var(--amb);border:1.5px solid var(--amb);border-radius:4px;padding:2px 6px}
+.it .txt{max-width:760px}
+.it .txt p{margin:14px 0 0}
+.it figure{margin:0}
+.it figcaption,.cap{font:600 13.5px/1.35 Inter,sans-serif;color:var(--mut);margin-top:6px}
+.it figcaption b{display:block;font:800 15px "Bricolage Grotesque",Inter,sans-serif;color:var(--ink)}
+/* the launch and now lines: no pills, no red */
+.ln{margin-top:16px;display:grid;gap:6px;max-width:760px}
+.ln>span{font-size:13.5px;line-height:1.35;padding:2px 0 2px 10px}
+.ln i{display:block;font:800 11px Inter,sans-serif;font-style:normal;letter-spacing:.1em;text-transform:uppercase}
+.ln .was{border-left:2px dashed var(--och);color:var(--mut)}.ln .was i{color:var(--och)}
+.ln .now{border-left:3px solid var(--amb);font-weight:600}.ln .now i{color:var(--amb)}
+/* media layouts */
+.mos{display:grid;gap:10px}
+.row{display:flex;gap:10px;align-items:flex-end}
+.row>figure{flex:1 1 0}
+.tiles4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tiles6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tiles5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tiles3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px;max-width:760px}
+.steps figcaption b{color:var(--amb)}
+.night{max-width:420px;margin-top:10px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.duo{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:10px;align-items:end}
+.narrow{max-width:560px}
+.chip-old{max-width:300px;border:2px dashed var(--och);border-radius:10px;padding:6px}
+.chip-old img{border-radius:6px}
+.ba{position:relative}
+.ba>.b,.ba>.a{display:block;width:100%}
+.ba[data-ba=toggle]>.b,.ba[data-ba=toggle]>.a{transition:opacity .35s}
+.ba[data-ba=toggle]>.b{position:absolute;inset:0;height:100%;object-fit:cover;opacity:0;pointer-events:none}
+.ba[data-ba=toggle].show-b>.b{opacity:1}.ba[data-ba=toggle].show-b>.a{opacity:0}
+.tg2{position:absolute;left:10px;top:10px;display:flex;border-radius:999px;overflow:hidden;background:rgba(29,31,42,.82);z-index:2}
+.tg2 button{font:700 13px Inter,sans-serif;border:0;background:none;color:#efe2c4;padding:7px 12px;min-height:36px;cursor:pointer}
+.tg2 button[aria-pressed=true]{background:#c98a3a;color:#1d1f2a}
+.tg2 button:focus-visible{outline:3px solid #efe2c4}
+.n2 code{font:700 15px Inter,sans-serif;background:var(--rust);color:#efe2c4;padding:0 7px;border-radius:5px}
+.ico{list-style:none;padding:0!important;max-width:760px}
+.ico li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start;margin:14px 0!important}
+.ico svg{width:22px;height:22px;margin-top:2px;fill:none;stroke:var(--amb);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ico li:first-child svg{fill:var(--amb)}
+.next{margin-top:72px;padding:clamp(18px,3vw,30px);border:2px dashed var(--line);border-radius:18px}
+.next h4{font:800 clamp(28px,4vw,40px)/1 "Bricolage Grotesque",sans-serif;text-transform:uppercase;margin:0;color:var(--red)}
+.next p{margin:6px 0 0;color:var(--mut)}.next ul{margin:10px 0 0;padding-left:1.2em}.next li{margin:7px 0}.next li::marker{color:var(--amb)}
+@media(max-width:820px){
+ .tiles4,.tiles6{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tiles5{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.tiles5>figure{flex:0 0 42%;scroll-snap-align:start}
+ .row{flex-wrap:wrap}.row>figure{flex:1 1 40%}
+ .duo{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div>
+   <div class="bar">
+    <span class="brand">Amazônia <b>1499</b></span>
+    <div class="lang" role="group" aria-label="Idioma · Language">
+     <button id="bpt" type="button" aria-pressed="true">PT</button>
+     <button id="ben" type="button" aria-pressed="false">EN</button>
+    </div>
+   </div>
+   <h1><span lang="pt">Novidades da aldeia</span><span lang="en">Village updates</span></h1>
+   <p class="sub"><span lang="pt">Notas de atualização</span><span lang="en">Patch notes</span></p>
+   <p class="lead"><span lang="pt">Uma aldeia pré-colonial em 1499, ao vivo 24 horas por dia. Cada seguidor vira uma pessoa da aldeia. Aqui fica tudo o que mudou na aldeia: novas cenas, novos jeitos de viver e novas regras.</span><span lang="en">A pre-colonial village in 1499, live 24 hours a day. Every follower becomes a person in the village. This is where we list everything that changed: new scenes, new ways of living and new rules.</span></p>
+   <nav class="links" aria-label="Ao vivo · Live">
+    <a class="go" href="https://www.twitch.tv/amazonia1499">Twitch</a>
+    <a class="go" href="https://kick.com/amazonia1499">Kick</a>
+    <a class="go" href="https://www.youtube.com/channel/UCs7IBCsr4fPctSAHsaMPsVw">YouTube</a>
+    <a href="https://www.tiktok.com/@amazonia.1499">TikTok</a>
+    <a href="https://www.instagram.com/amazonia1499">Instagram</a>
+   </nav>
+  </div>
+  <div class="hero"><img src="hero.png" width="640" height="640" alt="O herói da lança da aldeia abraçado à letra A · The village spear hero holding the letter A"></div>
+ </div>
+</header>
+<div class="river" role="presentation"></div>
+
+<main class="band">
+ <div class="wrap">
+  <h2><span lang="pt">Todas as notas</span><span lang="en">All notes</span></h2>
+  <nav class="toc" id="toc" aria-label="Notas · Notes"></nav>
+
+  <div class="empty">
+   <b><span lang="pt">As primeiras notas estão chegando</span><span lang="en">The first notes are on their way</span></b>
+   <span lang="pt">A cada grande mudança na aldeia, uma nova nota aparece aqui.</span><span lang="en">Each time the village changes in a big way, a new note shows up here.</span>
+  </div>
+
+  <!-- NOTAS: a mais nova primeiro, logo abaixo desta linha. Modelo:
+  <article class="note" id="nota-N" data-cut="AAAA-MM-DDTHH:MM-04:00">
+   <header>
+    <span class="num">Nota N</span>
+    <time datetime="AAAA-MM-DD"><span lang="pt">D de mês de AAAA</span><span lang="en">Month D, YYYY</span></time>
+    <h3><span lang="pt">Título</span><span lang="en">Title</span></h3>
+   </header>
+   <p class="intro"><span lang="pt">…</span><span lang="en">…</span></p>
+   <section class="grp" data-k="cena"><h4><span lang="pt">Novas cenas</span><span lang="en">New scenes</span></h4><ul>
+    <li><span lang="pt">…</span><span lang="en">…</span></li>
+   </ul></section>
+   data-k: cena (Novas cenas · New scenes), jeito (Comportamento · Behaviour), regra (Mecânicas · Mechanics),
+           mundo (Mundo e visual · World and look), chat (Chat e comandos · Chat and commands), fix (Correções · Fixes)
+  </article>
+  -->
+  <article class="note n2" id="nota-2" data-cut="2026-12-18T23:15-04:00">
+   <header>
+    <span class="num">v0.2</span>
+    <span class="nn"><span lang="pt">alfa · Nota 2</span><span lang="en">alpha · Note 2</span></span>
+    <time datetime="2026-12-18"><span lang="pt">18 de dezembro de 2026</span><span lang="en">December 18, 2026</span></time>
+    <h3><span lang="pt">A aldeia começa a contar histórias</span><span lang="en">The village starts telling stories</span></h3>
+   </header>
+
+   <figure class="heroclip">
+    <video muted loop playsinline preload="none" poster="n2/fogueira-hero2.jpg" width="1280" height="586" aria-label="Huyaja conta junto à fogueira o que viu no rio, e a Cobra Grande aparece na fumaça · By the fire, Huyaja tells of the lights on the river, and the Cobra Grande appears in the smoke"><source src="n2/fogueira-hero2.mp4" type="video/mp4"></video>
+   </figure>
+
+   <p class="intro"><span lang="pt">No lançamento, a aldeia era um mapa escuro visto de cima e uma linha de texto. Agora as pessoas erguem cada abrigo com as próprias mãos, veem coisas estranhas na mata e, à noite, sentam ao redor da fogueira para contar o que viveram.</span><span lang="en">At launch, the village was a dark map seen from above and a line of text. Now people raise every shelter with their own hands, glimpse strange things in the forest and, at night, sit around the fire to tell what they lived through.</span></p>
+
+   <nav class="gnav" aria-label="Nesta nota · In this note">
+    <a href="#n2-cenas"><span lang="pt">Cenas novas</span><span lang="en">New scenes</span></a>
+    <a href="#n2-vida"><span lang="pt">Vida da aldeia</span><span lang="en">Village life</span></a>
+    <a href="#n2-mundo"><span lang="pt">Mundo e visual</span><span lang="en">World and look</span></a>
+    <a href="#n2-voce"><span lang="pt">Para você</span><span lang="en">For you</span></a>
+    <a href="#n2-seguir"><span lang="pt">A seguir</span><span lang="en">Coming next</span></a>
+   </nav>
+
+   <!-- 01 Cenas novas -->
+   <section class="grp" data-k="cena" id="n2-cenas"><h4><span class="ix">01</span><span lang="pt">Cenas novas</span><span lang="en">New scenes</span></h4>
+
+    <div class="it" id="n2-visagens">
+     <h5><span lang="pt">Há algo na mata</span><span lang="en">Something is out there</span><span class="new"><span lang="pt">NOVO</span><span lang="en">NEW</span></span></h5>
+     <div class="two">
+      <figure><video muted loop playsinline preload="none" poster="n2/v-cobra.jpg" width="768" height="480" aria-label="Duas luzes lá longe no rio, e a Cobra Grande ergue o pescoço acima das árvores · Two lights far down the river, and the Cobra Grande lifts her neck above the trees"><source src="n2/v-cobra.mp4" type="video/mp4"></video><figcaption><b>Cobra Grande</b><span lang="pt">duas luzes lá longe no rio, e depois o pescoço acima das árvores</span><span lang="en">two lights far down the river, then a neck above the trees</span></figcaption></figure>
+      <figure><video muted loop playsinline preload="none" poster="n2/v-curupira.jpg" width="768" height="480" aria-label="O Curupira, cabelo de fogo, entre os troncos · The Curupira, hair like fire, between the trunks"><source src="n2/v-curupira.mp4" type="video/mp4"></video><figcaption><b>Curupira</b><span lang="pt">cabelo de fogo entre os troncos</span><span lang="en">hair like fire between the trunks</span></figcaption></figure>
+      <figure><video muted loop playsinline preload="none" poster="n2/v-mapinguari.jpg" width="768" height="480" aria-label="O Mapinguari se vira, ergue a garra e abre a boca da barriga · The Mapinguari turns, raises a claw and opens the mouth in its belly"><source src="n2/v-mapinguari.mp4" type="video/mp4"></video><figcaption><b>Mapinguari</b><span lang="pt">se vira, ergue a garra e abre a boca da barriga</span><span lang="en">turns, raises a claw and opens the mouth in its belly</span></figcaption></figure>
+      <figure><video muted loop playsinline preload="none" poster="n2/v-ipupiara.jpg" width="768" height="480" aria-label="A Ipupiara sobe da água e dá um golpe nos pés de quem vê · The Ipupiara rises from the water and swipes at the witness's feet"><source src="n2/v-ipupiara.mp4" type="video/mp4"></video><figcaption><b>Ipupiara</b><span lang="pt">sobe da água e dá um golpe nos pés de quem vê</span><span lang="en">rises from the water and swipes at the witness's feet</span></figcaption></figure>
+     </div>
+     <div class="txt">
+      <p><span lang="pt">Visagens rondam a aldeia: um vulto entre os troncos, olhos acesos no rio, duas luzes lá longe na água. Cada uma aparece de dois jeitos, no seu lugar e na sua hora. Quem vê corre para casa com medo, e com uma história para contar.</span><span lang="en">Apparitions haunt the village: a shape between the trunks, lit eyes on the river, two lights far down the water. Each shows up in two ways, in its own place and at its own hour. Whoever sees one runs home afraid, with a story to tell.</span></p>
+     </div>
+    </div>
+
+    <div class="it" id="n2-fogueira">
+     <h5><span lang="pt">À noite, a aldeia conta o que viveu</span><span lang="en">At night, the village tells what it lived through</span><span class="new"><span lang="pt">NOVO</span><span lang="en">NEW</span></span></h5>
+     <figure class="narrow"><video muted loop playsinline preload="none" poster="n2/fog-conta2.jpg" width="560" height="630" aria-label="Junto ao fogo, Yomabá conta como arpoou um pirarucu gigante, e Iru conta como fugiu do Mapinguari; cada lembrança aparece na fumaça · By the fire, Yomabá tells of spearing a giant pirarucu and Iru of running from the Mapinguari; each memory appears in the smoke"><source src="n2/fog-conta2.mp4" type="video/mp4"></video><figcaption><span lang="pt">Yomabá e o pirarucu gigante; depois Iru, que fugiu do Mapinguari.</span><span lang="en">Yomabá and the giant pirarucu; then Iru, who ran from the Mapinguari.</span></figcaption></figure>
+     <div class="txt">
+      <p><span lang="pt">Quem viu uma visagem ou viveu um momento marcante senta junto ao fogo e conta. A lembrança aparece na fumaça da fogueira; os outros se assustam, riem, se inclinam para ouvir, e até aprendem um pouco. Quando termina, a história passa a ser da aldeia inteira. Em noites calmas, um ancião reconta uma história antiga.</span><span lang="en">Whoever had a sighting or lived a standout moment sits by the fire and tells it. The memory plays in the smoke of the fire; the others startle, laugh, lean in, and even learn a little. When it ends, the story belongs to the whole village. On quiet nights an elder retells an old one.</span></p>
+     </div>
+    </div>
+
+    <div class="it" id="n2-votacao">
+     <h5><span lang="pt">Às 18h, a aldeia dança para escolher</span><span lang="en">At 6 pm the village dances to choose</span></h5>
+     <div class="duo">
+      <figure><video muted loop playsinline preload="none" poster="n2/voto-danca.jpg" width="840" height="560" aria-label="A aldeia dança ao redor do fogo e Takurã cresce com os votos · The village dances around the fire and Takurã grows with the votes"><source src="n2/voto-danca.mp4" type="video/mp4"></video></figure>
+      <figure class="chip-old"><img src="n2/voto-caixa.jpg" width="372" height="136" loading="lazy" alt="A votação no lançamento: uma caixa com nomes e barras · The vote at launch: a box with names and bars"><figcaption><span lang="pt">No lançamento, a votação era só esta caixa.</span><span lang="en">At launch, the vote was just this box.</span></figcaption></figure>
+     </div>
+     <div class="txt">
+      <p><span lang="pt">A votação do espírito guia virou uma cena: a aldeia dança ao redor da fogueira e os espíritos flutuam acima dela. Quanto mais votos um espírito recebe, mais gente dança do jeito dele, e quem está na frente cresce e ganha forma. Depois, a aldeia dança o ritual do vencedor.</span><span lang="en">The guiding-spirit vote is now a scene: the village dances around the fire while the spirits float above it. The more votes a spirit gets, the more people dance its way, and the one ahead grows and takes shape. Then the village dances the winner's ritual.</span></p>
+      <p class="ln"><span class="was"><i><span lang="pt">16 dez · lançamento</span><span lang="en">Dec 16 · launch</span></i><span lang="pt">uma caixa com nomes e barras</span><span lang="en">a box with names and bars</span></span><span class="now"><i><span lang="pt">agora</span><span lang="en">now</span></i><span lang="pt">uma dança que muda a cada voto</span><span lang="en">a dance that changes with every vote</span></span></p>
+     </div>
+    </div>
+
+    <div class="it" id="n2-dancas">
+     <h5><span lang="pt">Quatro espíritos, quatro danças</span><span lang="en">Four spirits, four dances</span><span class="new"><span lang="pt">NOVO</span><span lang="en">NEW</span></span></h5>
+     <div class="tiles4">
+      <figure><video muted loop playsinline preload="none" poster="n2/danca-tak.jpg" width="360" height="640" aria-label="Takurã cresce de tímido a pleno sobre dois dançarinos · Takurã grows from timid to full over two dancers"><source src="n2/danca-tak.mp4" type="video/mp4"></video><figcaption><b>Takurã</b><span lang="pt">a Garça do Trovão: passos de garça, asas subindo e um pisão de trovão</span><span lang="en">the Thunder Heron: heron steps, rising wings and a thunder stomp</span></figcaption></figure>
+      <figure><video muted loop playsinline preload="none" poster="n2/danca-iwa.jpg" width="360" height="640" aria-label="Iwaré cresce sobre dois dançarinos · Iwaré grows over two dancers"><source src="n2/danca-iwa.mp4" type="video/mp4"></video><figcaption><b>Iwaré</b><span lang="pt">a Mãe da Água Parada: meio tempo, mãos deslizando sobre a água</span><span lang="en">Mother of Still Water: half tempo, hands gliding over the water</span></figcaption></figure>
+      <figure><video muted loop playsinline preload="none" poster="n2/danca-piru.jpg" width="360" height="640" aria-label="Piruwá cresce sobre dois dançarinos · Piruwá grows over two dancers"><source src="n2/danca-piru.mp4" type="video/mp4"></video><figcaption><b>Piruwá</b><span lang="pt">o Travesso da Curva: pulos fora do ritmo, giros e zigue-zague</span><span lang="en">the Trickster of the Bend: off-beat skips, spins and zigzags</span></figcaption></figure>
+      <figure><video muted loop playsinline preload="none" poster="n2/danca-nana.jpg" width="360" height="640" aria-label="Nawami cresce sobre dois dançarinos · Nawami grows over two dancers"><source src="n2/danca-nana.mp4" type="video/mp4"></video><figcaption><b>Nawami</b><span lang="pt">a Avó das Raízes: agachada, arrancando raízes e oferecendo sementes</span><span lang="en">Grandmother of the Roots: crouched low, pulling roots and offering seeds</span></figcaption></figure>
+     </div>
+     <div class="txt">
+      <p><span lang="pt">Cada espírito tem a sua dança e o seu corpo. Com poucos votos ele chega tímido, quase apagado; quanto mais votos e mais à frente, mais forte ele brilha.</span><span lang="en">Each spirit has its own dance and its own body. With few votes it arrives timid, barely there; the more votes and the bigger its lead, the stronger it shines.</span></p>
+     </div>
+    </div>
+
+    <div class="it" id="n2-espiritos">
+     <h5><span lang="pt">Os espíritos deixam marcas. Ou não?</span><span lang="en">The spirits leave their mark. Or do they?</span><span class="new"><span lang="pt">NOVO</span><span lang="en">NEW</span></span></h5>
+     <figure><video muted loop playsinline preload="none" poster="n2/despedida2.jpg" width="1200" height="450" aria-label="Takurã se despede e mostra o que trouxe para a aldeia · Takurã says farewell and shows what it brought the village"><source src="n2/despedida2.mp4" type="video/mp4"></video></figure>
+     <div class="txt">
+      <p><span lang="pt">Com Takurã, parece chover mais e a caça rende. Com Iwaré, os dias correm calmos e as histórias vêm fácil. Piruwá apronta surpresas. Nawami faz a comida render. Quando a votação abre, o espírito que se despede mostra só o que trouxe para a aldeia. Se foi mesmo ele, ninguém sabe dizer.</span><span lang="en">Under Takurã it seems to rain more and the hunt goes well. Under Iwaré the days run calm and stories come easily. Piruwá springs surprises. Nawami makes food go further. When the vote opens, the departing spirit shows only what it brought the village. Whether it really was the spirit, nobody can say.</span></p>
+     </div>
+    </div>
+
+    <div class="it" id="n2-canoa">
+     <h5><span lang="pt">Quem chega é visto</span><span lang="en">Whoever arrives is seen</span><span class="new"><span lang="pt">NOVO</span><span lang="en">NEW</span></span></h5>
+     <div class="two"><figure><video muted loop playsinline preload="none" poster="n2/canoa-rio.jpg" width="960" height="540" aria-label="Jumaro acena da beira do rio para @voce, que chega de canoa · Jumaro waves from the riverbank to @voce, arriving by canoe"><source src="n2/canoa-rio.mp4" type="video/mp4"></video><figcaption><span lang="pt">de canoa, pelo rio</span><span lang="en">by canoe, down the river</span></figcaption></figure><figure><video muted loop playsinline preload="none" poster="n2/canoa-mata.jpg" width="960" height="540" aria-label="Habí acena para @voce, que chega pela beira da mata · Habí waves to @voce, arriving at the forest edge"><source src="n2/canoa-mata.mp4" type="video/mp4"></video><figcaption><span lang="pt">a pé, pela beira da mata</span><span lang="en">on foot, at the forest edge</span></figcaption></figure></div>
+     <div class="txt">
+      <p><span lang="pt">Entrou na live e ainda não segue? Você aparece na beira da mata, ou descendo o rio numa canoa vermelha, com o seu @ em cima, e alguém da aldeia acena chamando. Você fica à espera ali, do lado de fora. Ao seguir o canal, a sua pessoa entra na aldeia andando. (No YouTube, entre digitando <code>!entrar SeuNome</code>.)</span><span lang="en">Joined the stream but don't follow yet? You show up at the forest edge, or paddling down the river in a red dugout, your @ above you, and someone from the village waves you in. You wait there, just outside. Follow the channel and your person walks into the village. (On YouTube, join by typing <code>!join YourName</code>.)</span></p>
+     </div>
+    </div>
+   </section>
+
+   <!-- 02 Vida da aldeia -->
+   <section class="grp" data-k="jeito" id="n2-vida"><h4><span class="ix">02</span><span lang="pt">Vida da aldeia</span><span lang="en">Village life</span></h4>
+
+    <div class="it" id="n2-obras">
+     <h5><span lang="pt">Nada se constrói sozinho</span><span lang="en">Nothing builds itself</span></h5>
+     <div class="tiles5 steps"><figure><img src="n2/obra-1.jpg" width="400" height="400" loading="lazy" alt="Tapiri: Risco no chão · Marked on the ground"><figcaption><b>1</b><span lang="pt">Risco no chão</span><span lang="en">Marked on the ground</span></figcaption></figure><figure><img src="n2/obra-2.jpg" width="400" height="400" loading="lazy" alt="Tapiri: Esteios · Posts"><figcaption><b>2</b><span lang="pt">Esteios</span><span lang="en">Posts</span></figcaption></figure><figure><img src="n2/obra-3.jpg" width="400" height="400" loading="lazy" alt="Tapiri: Estrutura · Frame"><figcaption><b>3</b><span lang="pt">Estrutura</span><span lang="en">Frame</span></figcaption></figure><figure><img src="n2/obra-4.jpg" width="400" height="400" loading="lazy" alt="Tapiri: Palha · Thatch"><figcaption><b>4</b><span lang="pt">Palha</span><span lang="en">Thatch</span></figcaption></figure><figure><img src="n2/obra-5.jpg" width="400" height="400" loading="lazy" alt="Tapiri: Pronto · Done"><figcaption><b>5</b><span lang="pt">Pronto</span><span lang="en">Done</span></figcaption></figure></div>
+     <figure class="steps" style="max-width:640px;margin-top:10px"><video muted loop playsinline preload="none" poster="n2/obra-3d.jpg" width="768" height="480" aria-label="Em 3D, quem construiu amarra a última palha e a turma comemora · In 3D, the builder ties the last palm and the crew cheers"><source src="n2/obra-3d.mp4" type="video/mp4"></video><figcaption><b>6</b><span lang="pt">a última palha, e a turma comemora</span><span lang="en">the last palm, and the crew cheers</span></figcaption></figure>
+     <div class="txt">
+      <p><span lang="pt">Cada abrigo agora nasce do trabalho de alguém: derrubar árvores, juntar varas, palha e cipó, riscar o chão, fincar os esteios, armar a estrutura e cobrir de palha, de baixo para cima. Só aparece na tela o que já foi feito de verdade. O painel “Em andamento” mostra cada trabalho, quem está nele e quanto falta.</span><span lang="en">Every shelter now comes from someone's work: felling trees, gathering poles, palm and vines, scratching the ground, setting the posts, raising the frame and thatching it from the eaves up. Only what is really built shows on screen. The “In progress” panel shows each job, who is on it and how long is left.</span></p>
+      <p class="ln"><span class="was"><i><span lang="pt">16 dez · lançamento</span><span lang="en">Dec 16 · launch</span></i><span lang="pt">ninguém construía nada; o acampamento já vinha pronto</span><span lang="en">nobody built anything; the camp came ready-made</span></span><span class="now"><i><span lang="pt">agora</span><span lang="en">now</span></i><span lang="pt">cada etapa é feita à mão, e você acompanha</span><span lang="en">every step is handmade, and you can follow it</span></span></p>
+     </div>
+    </div>
+
+    <div class="it" id="n2-dia">
+     <h5><span lang="pt">Um dia de verdade</span><span lang="en">A real day</span><span class="new"><span lang="pt">NOVO</span><span lang="en">NEW</span></span></h5>
+     <div class="tiles6"><figure><img src="n2/dia-05.jpg" width="400" height="400" loading="lazy" alt="A aldeia às 5h: acordar e banho no rio · The village at 5h: waking, a bath in the river"><figcaption><b>5h</b><span lang="pt">acordar e banho no rio</span><span lang="en">waking, a bath in the river</span></figcaption></figure><figure><img src="n2/dia-08.jpg" width="400" height="400" loading="lazy" alt="A aldeia às 8h: o trabalho pesado · The village at 8h: the heavy work"><figcaption><b>8h</b><span lang="pt">o trabalho pesado</span><span lang="en">the heavy work</span></figcaption></figure><figure><img src="n2/dia-12.jpg" width="400" height="400" loading="lazy" alt="A aldeia às 13h: descanso no calor · The village at 13h: rest in the heat"><figcaption><b>13h</b><span lang="pt">descanso no calor</span><span lang="en">rest in the heat</span></figcaption></figure><figure><img src="n2/dia-17.jpg" width="400" height="400" loading="lazy" alt="A aldeia às 16h30: fogo e comida · The village at 16h30: fire and food"><figcaption><b>16h30</b><span lang="pt">fogo e comida</span><span lang="en">fire and food</span></figcaption></figure><figure><img src="n2/dia-19.jpg" width="400" height="400" loading="lazy" alt="A aldeia às 19h30: fogo e histórias · The village at 19h30: fire and stories"><figcaption><b>19h30</b><span lang="pt">fogo e histórias</span><span lang="en">fire and stories</span></figcaption></figure><figure><img src="n2/dia-21.jpg" width="400" height="400" loading="lazy" alt="A aldeia às 21h30: visitas e sono · The village at 21h30: visits, then sleep"><figcaption><b>21h30</b><span lang="pt">visitas e sono</span><span lang="en">visits, then sleep</span></figcaption></figure></div>
+     <figure class="night"><img src="n2/dia-noite.jpg" width="420" height="180" loading="lazy" alt="O painel à noite: Dormindo 13 de 14, Rahanu ainda não dorme, a aldeia acorda às 4:50 · The panel at night: 13 of 14 asleep, Rahanu still up, the village wakes at 4:50"></figure>
+     <div class="txt">
+      <p><span lang="pt">A aldeia tem rotina: banho ao amanhecer, trabalho pesado pela manhã, descanso no calor do meio-dia, fogo, visitas e histórias ao cair da noite, sono até perto das cinco. Cada pessoa segue o seu próprio relógio, umas mais à risca que outras. De noite, o painel mostra quantos já estão em casa, quem ainda está acordado e a que horas a aldeia desperta.</span><span lang="en">The village keeps a routine: a bath at dawn, the heavy work in the morning, rest in the midday heat, fire, visits and stories at nightfall, sleep until about five. Each person follows their own clock, some more strictly than others. At night the panel shows how many are home, who is still up and when the village wakes.</span></p>
+     </div>
+    </div>
+
+    <div class="it" id="n2-momentos">
+     <h5><span lang="pt">Momentos marcantes para quem pratica</span><span lang="en">Standout moments for those who practise</span></h5>
+     <div class="duo">
+      <figure><video muted loop playsinline preload="none" poster="n2/momento-sq.jpg" width="600" height="600" aria-label="Woká arpoa um pirarucu gigante na beira do rio · Woká spears a giant pirarucu at the river's edge"><source src="n2/momento-sq.mp4" type="video/mp4"></video></figure>
+      <figure><img src="n2/momento-chips.jpg" width="1000" height="70" loading="lazy" alt="O que o momento trouxe: +12 de humor, pesca melhor, +6 de comida · What the moment brought: +12 mood, better fishing, +6 food"><figcaption><span lang="pt">O que cada momento traz aparece na tela.</span><span lang="en">What each moment brings shows on screen.</span></figcaption></figure>
+     </div>
+     <div class="txt">
+      <p><span lang="pt">O peixe gigante na lança, a flecha certeira, a dança, o salto: os momentos marcantes agora vão mais para quem pratica o ofício, embora qualquer um possa ter o seu dia. E à noite, cada um deles vira história na fogueira.</span><span lang="en">The giant fish on the spear, the true arrow, the dance, the leap: standout moments now go more often to those who practise the craft, though anyone can have their day. And at night, each one becomes a story by the fire.</span></p>
+      <p class="ln"><span class="was"><i><span lang="pt">16 dez · lançamento</span><span lang="en">Dec 16 · launch</span></i><span lang="pt">qualquer um, ao acaso, e sem dizer o que mudou</span><span lang="en">anyone at random, with no sign of what changed</span></span><span class="now"><i><span lang="pt">agora</span><span lang="en">now</span></i><span lang="pt">quem pratica brilha mais, e você vê o que ganhou</span><span lang="en">those who practise shine more, and you see what they gained</span></span></p>
+     </div>
+    </div>
+   </section>
+
+   <!-- 03 Mundo e visual -->
+   <section class="grp" data-k="mundo" id="n2-mundo"><h4><span class="ix">03</span><span lang="pt">Mundo e visual</span><span lang="en">World and look</span></h4>
+
+    <div class="it" id="n2-visual">
+     <h5><span lang="pt">Ninguém é igual a ninguém</span><span lang="en">No two people alike</span></h5>
+     <figure><img src="n2/lineup.jpg" width="1200" height="250" loading="lazy" alt="Oito pessoas da aldeia, cada uma com a sua veste, pintura e enfeites · Eight villagers, each with their own garment, paint and ornaments"></figure>
+     <div class="tiles3">
+      <figure><img src="n2/visual-1.jpg" width="480" height="640" loading="lazy" alt="Uma mulher no acampamento: tapa-sexo de fibra e pintura no corpo · A woman at the camp: a fibre flap and body paint"><figcaption><b><span lang="pt">Acampamento</span><span lang="en">Camp</span></b><span lang="pt">fibra simples e pintura</span><span lang="en">plain fibre and paint</span></figcaption></figure>
+      <figure><img src="n2/visual-2.jpg" width="480" height="640" loading="lazy" alt="A mesma mulher numa aldeia: saia de algodão, colar, braçadeiras e uma pena · The same woman in a village: a cotton skirt, a necklace, armbands and a feather"><figcaption><b><span lang="pt">Aldeia</span><span lang="en">Village</span></b><span lang="pt">algodão, colar e braçadeiras</span><span lang="en">cotton, a necklace and armbands</span></figcaption></figure>
+      <figure><img src="n2/visual-3.jpg" width="480" height="640" loading="lazy" alt="A mesma mulher numa grande aldeia: coroa de penas, disco de itã e saia tingida · The same woman in a great village: a feather crown, an itã disc and a dyed skirt"><figcaption><b><span lang="pt">Grande aldeia</span><span lang="en">Great village</span></b><span lang="pt">coroa de penas e disco de itã</span><span lang="en">a feather crown and an itã disc</span></figcaption></figure>
+     </div>
+     <div class="txt">
+      <p><span lang="pt">Cada pessoa tem agora a sua veste, a sua pintura e os seus enfeites, sempre nas cores do urucum, no mapa e nas cenas em 3D. E a aldeia se enfeita conforme prospera: um acampamento veste fibra simples; coroas de penas, discos de itã e tembetás só chegam com uma aldeia grande e assentada. Hoje a aldeia ainda é um acampamento.</span><span lang="en">Each person now has their own garment, paint and ornaments, always in urucum colours, on the map and in the 3D scenes. And the village adorns itself as it prospers: a camp wears plain fibre; feather crowns, itã discs and tembetás only come with a big, settled village. Today the village is still a camp.</span></p>
+      <p class="ln"><span class="was"><i><span lang="pt">16 dez · lançamento</span><span lang="en">Dec 16 · launch</span></i><span lang="pt">todos com a mesma figura</span><span lang="en">everyone looked the same</span></span><span class="now"><i><span lang="pt">agora</span><span lang="en">now</span></i><span lang="pt">cada um com o seu visual, que cresce com a aldeia</span><span lang="en">a look of your own that grows with the village</span></span></p>
+     </div>
+    </div>
+
+    <div class="it" id="n2-camera">
+     <h5><span lang="pt">A câmera passeia, e acha você</span><span lang="en">The camera wanders, and finds you</span><span class="new"><span lang="pt">NOVO</span><span lang="en">NEW</span></span></h5>
+     <figure><video muted loop playsinline preload="none" poster="n2/camera-reel.jpg" width="1280" height="720" aria-label="A câmera passa pelo rio, mergulha num momento marcante e, depois de um !onde no chat, vai até Pewa · The camera passes over the river, dives into a standout moment and, after a !where in chat, goes to Pewa"><source src="n2/camera-reel.mp4" type="video/mp4"></video><figcaption><span lang="pt">O rio, um momento marcante, e alguém digitando <code>!onde</code>.</span><span lang="en">The river, a standout moment, and someone typing <code>!where</code>.</span></figcaption></figure>
+     <div class="txt">
+      <p><span lang="pt">Quando nada pede atenção, a câmera passeia pela aldeia: os bichos, alguém voltando para casa, o fogo, o rio. Quando acontece um momento marcante, ela mergulha na cena. E quem digita <code>!onde</code> no chat vê a câmera ir até a sua pessoa, em 3D, com o que ela está fazendo, como está e no que anda pensando.</span><span lang="en">When nothing calls for attention, the camera wanders the village: the animals, someone walking home, the fire, the river. When a standout moment happens, it dives into the scene. And whoever types <code>!where</code> in chat sees the camera go to their person, in 3D, with what they are doing, how they feel and what is on their mind.</span></p>
+     </div>
+    </div>
+
+    <div class="it" id="n2-urucum">
+     <h5><span lang="pt">A tela pintada de urucum</span><span lang="en">The screen, painted in urucum</span></h5>
+     <div class="two">
+      <figure class="chip-old"><img src="n2/uru-lanc-l.jpg" width="560" height="200" loading="lazy" alt="O canto da tela no lançamento: caixa escura, só em inglês · The screen corner at launch: a dark box, English only"></figure>
+      <figure><img src="n2/uru-agora-l.jpg" width="560" height="200" loading="lazy" alt="O mesmo canto agora: pinceladas de urucum, em português, com o ano 1499 · The same corner now: urucum brush strokes, in Portuguese, with the year 1499"></figure>
+      <figure class="chip-old"><img src="n2/uru-lanc-r.jpg" width="560" height="200" loading="lazy" alt="O outro canto no lançamento: três linhas pequenas · The other corner at launch: three small lines"></figure>
+      <figure><img src="n2/uru-agora-r.jpg" width="560" height="200" loading="lazy" alt="O outro canto agora: população, comida, materiais e a mata · The other corner now: population, food, materials and the forest"></figure>
+     </div>
+     <div class="txt">
+      <p><span lang="pt">As caixas escuras sumiram. Cada informação agora repousa sobre uma pincelada de urucum, primeiro em português e depois em inglês, e a data mostra o ano da história: 1499.</span><span lang="en">The dark boxes are gone. Every piece of information now sits on a stroke of urucum paint, Portuguese first and then English, and the date carries the story's year: 1499.</span></p>
+      <p class="ln"><span class="was"><i><span lang="pt">16 dez · lançamento</span><span lang="en">Dec 16 · launch</span></i><span lang="pt">caixas escuras, só em inglês (à esquerda, com borda tracejada)</span><span lang="en">dark boxes, English only (left, dashed border)</span></span><span class="now"><i><span lang="pt">agora</span><span lang="en">now</span></i><span lang="pt">pinceladas de urucum, português primeiro</span><span lang="en">urucum brush strokes, Portuguese first</span></span></p>
+     </div>
+    </div>
+   </section>
+
+   <!-- 04 Para você -->
+   <section class="grp" data-k="chat" id="n2-voce"><h4><span class="ix">04</span><span lang="pt">Para você</span><span lang="en">For you</span></h4>
+    <ul class="ico">
+     <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span lang="pt">Agora também no YouTube: cada inscrito vira uma pessoa da aldeia, e o chat de lá dá nome, vota e usa <code>!onde</code>, como na Twitch e na Kick.</span><span lang="en">Now on YouTube too: every subscriber becomes a person, and its chat can name, vote and use <code>!where</code>, just like Twitch and Kick.</span></li>
+     <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h3l3-7 6 14 3-7h3"/></svg><span lang="pt">Seguir já basta: ao seguir, uma pessoa nova chega à aldeia com um nome inventado. Depois, <code>!entrar SeuNome</code> dá a ela o seu nome.</span><span lang="en">Following is enough: when you follow, a new person arrives with an invented name. Then <code>!join YourName</code> makes the name yours.</span></li>
+     <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10l6 5-6 5H4z"/></svg><span lang="pt">O seu nome é seu: só quem segue pode dar nome, uma pessoa por espectador em cada plataforma, e nomes ofensivos não passam. Errou uma letra? Mande de novo em até um minuto.</span><span lang="en">Your name is yours: only followers can name, one person per viewer on each platform, and offensive names don't get through. Typo? Send it again within a minute.</span></li>
+     <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V6a2 2 0 0 1 4 0v4m0-1V4a2 2 0 0 1 4 0v6m0-2a2 2 0 0 1 4 0v5a7 7 0 0 1-14 0v-2"/></svg><span lang="pt">Um voto por pessoa na votação das 18h; dá para trocar nos primeiros 15 segundos.</span><span lang="en">One vote per viewer at the 6 pm vote; you can change it in the first 15 seconds.</span></li>
+     <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span lang="pt"><code>!onde</code> leva a câmera até a sua pessoa (entra na fila; uma vez a cada 20 minutos).</span><span lang="en"><code>!where</code> takes the camera to your person (it queues; once every 20 minutes).</span></li>
+     <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v8m-5 0h10l-2 5H9zm5 5v7"/></svg><span lang="pt">Uma mensagem fixada no chat de cada plataforma explica como entrar.</span><span lang="en">A pinned message in each platform's chat explains how to join.</span></li>
+     <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 15c3-3 5 3 8 0s5 3 8 0 3-2 4-1M2 9c3-3 5 3 8 0s5 3 8 0 3-2 4-1"/></svg><span lang="pt">A aldeia não se perde: o mundo é guardado a cada minuto. Se a transmissão cair, tudo volta de onde parou, com a sua pessoa.</span><span lang="en">The village is never lost: the world is saved every minute. If the stream drops, everything comes back where it stopped, your person included.</span></li>
+    </ul>
+   </section>
+
+   <!-- A seguir -->
+   <section class="next" id="n2-seguir">
+    <h4><span lang="pt">A seguir</span><span lang="en">Coming next</span></h4>
+    <p><span lang="pt">Estamos trabalhando em:</span><span lang="en">We're working on:</span></p>
+    <ul>
+     <li><b><span lang="pt">A aldeia em pé no TikTok.</span><span lang="en">The village upright on TikTok.</span></b> <span lang="pt">Uma versão vertical da live, feita para o celular.</span><span lang="en">A vertical version of the stream, made for the phone.</span></li>
+     <li><b><span lang="pt">Os melhores momentos em vídeo curto.</span><span lang="en">The best moments as short videos.</span></b> <span lang="pt">Momentos marcantes e visagens do dia no Instagram e no TikTok, em português e em inglês.</span><span lang="en">The day's standout moments and sightings on Instagram and TikTok, in Portuguese and English.</span></li>
+     <li><b><span lang="pt">Histórias que pesam mais.</span><span lang="en">Stories that matter more.</span></b> <span lang="pt">O que a aldeia faz com as histórias que guarda.</span><span lang="en">What the village does with the stories it keeps.</span></li>
+     <li><b><span lang="pt">Uma aldeia que cresce com vocês.</span><span lang="en">A village that grows with you.</span></b> <span lang="pt">Com mais seguidores, a primeira maloca e mais do rio.</span><span lang="en">More followers bring the first maloca and more of the river.</span></li>
+    </ul>
+   </section>
+  </article>
+
+  <article class="note" id="nota-1" data-cut="2026-12-16T22:33-04:00">
+   <header>
+    <span class="num">v0.1</span>
+    <span class="nn"><span lang="pt">alfa · Nota 1 · lançamento</span><span lang="en">alpha · Note 1 · launch</span></span>
+    <time datetime="2026-12-16"><span lang="pt">16 de dezembro de 2026</span><span lang="en">December 16, 2026</span></time>
+    <h3><span lang="pt">A aldeia entra no ar: versão alfa</span><span lang="en">The village goes live: alpha</span></h3>
+   </header>
+   <p class="intro"><span lang="pt">Às 22h33 (Hora da Amazônia) a aldeia entrou no ar na Twitch e na Kick, 24 horas por dia, no relógio real da Amazônia. É a versão alfa: a aldeia ainda está crescendo e muda quase todo dia. Cada seguidor vira uma pessoa da aldeia.</span><span lang="en">At 10:33 pm Amazon Time the village went live on Twitch and Kick, 24 hours a day, on the real Amazon clock. This is the alpha: the village is still growing and changes almost every day. Every follower becomes a person in the village.</span></p>
+  </article>
+
+ </div>
+</main>
+
+<section class="band join">
+ <div class="wrap">
+  <div>
+   <h2><span lang="pt">Como entrar na aldeia</span><span lang="en">How to join the village</span></h2>
+   <p><span lang="pt">Siga o canal na Twitch ou na Kick, ou inscreva-se no YouTube: uma pessoa nova chega à aldeia. Depois escreva <code>!entrar Ana</code> no chat da live e ela passa a ter o seu nome. <code>!onde</code> mostra onde ela está.</span><span lang="en">Follow on Twitch or Kick, or subscribe on YouTube: a new person arrives in the village. Then type <code>!join Ana</code> in the stream chat and they take your name. <code>!where</code> shows where they are.</span></p>
+  </div>
+  <div>
+   <h2><span lang="pt">Votação dos espíritos</span><span lang="en">Spirit vote</span></h2>
+   <p><span lang="pt">Todo dia às 18h (Hora da Amazônia)<span class="vt" id="vtp"></span> o chat escolhe, por 15 minutos, o espírito que guia o dia seguinte.</span><span lang="en">Every day at 6 pm Amazon Time<span class="vt" id="vte"></span>, chat has 15 minutes to pick the spirit that guides the next day.</span></p>
+  </div>
+ </div>
+</section>
+<footer><span lang="pt">Amazônia 1499 · povos, nomes e grafismos inventados</span><span lang="en">Amazônia 1499 · invented peoples, names and motifs</span></footer>
+
+<script>
+{
+const root=document.documentElement,pt=document.getElementById('bpt'),en=document.getElementById('ben'),toc=document.getElementById('toc');
+const set=(l,keep)=>{root.dataset.l=l;root.lang=l==='pt'?'pt-BR':'en';pt.setAttribute('aria-pressed',l==='pt');en.setAttribute('aria-pressed',l==='en');if(keep)try{localStorage.setItem('pnLang',l)}catch(e){}};
+let saved=null;
+try{saved=localStorage.getItem('pnLang')}catch(e){}
+let start=saved||(/^pt/i.test(navigator.language||'pt')?'pt':'en');
+if(location.hash==='#en'||location.hash==='#pt')start=location.hash.slice(1);
+set(start);
+pt.addEventListener('click',()=>set('pt',1));
+en.addEventListener('click',()=>set('en',1));
+addEventListener('hashchange',()=>{if(location.hash==='#en'||location.hash==='#pt')set(location.hash.slice(1))});
+// the vote is at 18:00 in Manaus (UTC-4 all year) = 22:00 UTC; show it in the viewer's own time zone too
+{const d=new Date(),v=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),22,0));
+ if(v.getTimezoneOffset()!==240){
+  let z='';try{z=(Intl.DateTimeFormat().resolvedOptions().timeZone||'').split('/').pop().replace(/_/g,' ')}catch(e){}
+  const nx=v.getDate()!==v.getUTCDate(),h=v.getHours(),m=v.getMinutes();
+  const ptT=h+'h'+(m?String(m).padStart(2,'0'):''),enT=v.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+  document.getElementById('vtp').textContent=', ou '+ptT+(nx?' do dia seguinte':'')+' no seu horário'+(z?' ('+z+')':'')+',';
+  document.getElementById('vte').textContent=' ('+enT+(nx?' the next day':'')+' your time'+(z?', '+z:'')+')';}}
+// note 2: before/now toggles and sliders, videos that play only while in view
+{const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,L=()=>root.dataset.l||'pt';
+ const lab=(pt,en)=>'<span lang="pt">'+pt+'</span><span lang="en">'+en+'</span>';
+ document.querySelectorAll('.ba[data-ba=toggle]').forEach(m=>{
+  const t=document.createElement('div');t.className='tg2';t.setAttribute('role','group');
+  t.innerHTML='<button type="button" aria-pressed="false">'+lab('Lançamento','Launch')+'</button><button type="button" aria-pressed="true">'+lab('Agora','Now')+'</button>';
+  m.appendChild(t);const[bB,bA]=t.querySelectorAll('button');
+  const show=b=>{m.classList.toggle('show-b',b);bB.setAttribute('aria-pressed',b);bA.setAttribute('aria-pressed',!b);m.querySelectorAll('video').forEach(v=>{const on=v.classList.contains('b')===b;if(on&&m.dataset.vis==='1'&&!RM)v.play().catch(()=>{});else if(!on)v.pause()})};
+  bB.onclick=()=>{m.dataset.user=1;show(true)};bA.onclick=()=>{m.dataset.user=1;show(false)};m._show=show;});
+ document.querySelectorAll('.ba[data-ba=slider]').forEach(m=>{
+  const r=document.createElement('input');r.type='range';r.min=0;r.max=100;r.value=50;r.setAttribute('aria-label','Comparar antes e agora · Compare before and now');
+  const h=document.createElement('span');h.className='hd';m.append(r,h);r.oninput=()=>m.style.setProperty('--x',r.value+'%');});
+ const io=new IntersectionObserver(es=>es.forEach(e=>{const el=e.target,vis=e.isIntersecting;
+  if(el.classList.contains('ba')){el.dataset.vis=vis?'1':'0';
+   if(vis&&el._show&&!el.dataset.seen){el.dataset.seen=1;el._show(true);setTimeout(()=>{if(!el.dataset.user)el._show(false)},1600)}
+   else if(el._show)el._show(el.classList.contains('show-b'));
+   if(!vis)el.querySelectorAll('video').forEach(v=>v.pause());return}
+  if(vis&&!RM)el.play().catch(()=>{});else el.pause()}),{threshold:.35});
+ document.querySelectorAll('.n2 video').forEach(v=>{if(RM)v.controls=true;if(!v.closest('.ba'))io.observe(v)});
+ document.querySelectorAll('.n2 .ba[data-ba=toggle]').forEach(m=>io.observe(m));}
+toc.innerHTML=[...document.querySelectorAll('.note')].map(n=>{const h=n.querySelector('.num'),t=n.querySelector('time');return '<a href="#'+n.id+'">'+(h?h.textContent:'')+(t?' · '+t.innerHTML:'')+'</a>'}).join('');
+}
+</script>
+</body>
+</html>
