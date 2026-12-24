@@ -26,8 +26,9 @@ nav{text-align:center}
 <nav><a href="index.html">Sobre · About</a> · <a href="privacy.html">Privacidade · Privacy</a></nav>
 </main>
 <script>
-// Counts a visit and which platform is chosen (functions/go; no cookies, no IP kept). s = where the link was posted (?s=ig).
-(function(){var G='https://ccothxkqutxcsvdnbjjz.supabase.co/functions/v1/go',q=new URLSearchParams(location.search),s=q.get('s')||'',z='';
+// Counts a visit and which platform is chosen (functions/go; no cookies, no IP kept). s = where the link was posted:
+// ?s=ig, or the short address itself (amazonia1499.com/ig is a copy of this page, made by patch-notes/to-site.mjs).
+(function(){var G='https://ccothxkqutxcsvdnbjjz.supabase.co/functions/v1/go',q=new URLSearchParams(location.search),s=q.get('s')||(location.pathname.match(/\/(ig|igstory|yt|tw|kk|tt)(?:\.html)?\/?$/)||[])[1]||'',z='';
 try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
 function send(o){o.s=s;o.z=z;o.r=document.referrer;var b=JSON.stringify(o);if(!(navigator.sendBeacon&&navigator.sendBeacon(G,new Blob([b],{type:'text/plain'}))))fetch(G,{method:'POST',body:b,keepalive:true}).catch(function(){})}
 send({k:'view'});
