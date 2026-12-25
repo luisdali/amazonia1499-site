@@ -420,7 +420,7 @@ const root=document.documentElement,pt=document.getElementById('bpt'),en=documen
 const set=(l,keep)=>{root.dataset.l=l;root.lang=l==='pt'?'pt-BR':'en';pt.setAttribute('aria-pressed',l==='pt');en.setAttribute('aria-pressed',l==='en');if(keep)try{localStorage.setItem('pnLang',l)}catch(e){}};
 let saved=null;
 try{saved=localStorage.getItem('pnLang')}catch(e){}
-let start=saved||(/^pt/i.test(navigator.language||'pt')?'pt':'en');
+let start=saved||[].slice.call(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'pt']).map(function(x){return String(x).slice(0,2).toLowerCase()}).find(function(x){return x=='pt'||x=='en'})||'pt';
 if(location.hash==='#en'||location.hash==='#pt')start=location.hash.slice(1);
 set(start);
 pt.addEventListener('click',()=>set('pt',1));
