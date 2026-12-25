@@ -1,8 +1,10 @@
 <!doctype html><html lang="pt-BR" data-l="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Amazônia 1499 · uma aldeia ao vivo 24h</title>
 <meta name="description" content="Uma aldeia na Amazônia de 1499, ao vivo 24h. Cada seguidor vira uma pessoa na aldeia. A rainforest village in 1499, live 24/7.">
-<meta property="og:title" content="Amazônia 1499"><meta property="og:description" content="Uma aldeia ao vivo 24h. Cada seguidor vira uma pessoa. · A village, live 24/7. Every follower becomes a person."><meta property="og:type" content="website"><meta property="og:url" content="https://amazonia1499.com/"><meta property="og:image" content="https://amazonia1499.com/home/fogueira-topo.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="logo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<meta property="og:title" content="Amazônia 1499 · uma aldeia ao vivo 24h"><meta property="og:description" content="Siga e dê o seu nome a alguém da aldeia. · Follow, and give someone in the village your name."><meta property="og:type" content="website"><meta property="og:url" content="https://amazonia1499.com/"><meta property="og:image" content="https://amazonia1499.com/home/compartilhar.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Gente em volta da fogueira, à noite"><meta property="og:site_name" content="Amazônia 1499"><meta property="og:locale" content="pt_BR"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.png"><link href="fonts/fonts.css" rel="stylesheet">
+<!-- The new home page (Luis 2026-12-25: "the very first thing that it needs to land is on the stream"; look: Helena, words: Cecília).
+     The player is never covered and at least 400x300 on Twitch (their rule). Notes: docs/watch-page.md; server part: supabase/functions/watch. -->
 <style>
 :root{--cream:#efe2c4;--ink:#1d1f2a;--uru:#b8321f;--yel:#e6cfa0;--ochre:#c98a3a}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--cream);font:18px/1.55 "Nunito Sans",system-ui,sans-serif}
@@ -10,11 +12,6 @@
 h1,h2,h3,.b{font-family:"Lilita One",system-ui,sans-serif;font-weight:400;letter-spacing:.3px;text-wrap:balance}
 h2{color:var(--yel);font-size:clamp(30px,5vw,44px);line-height:1.1;margin:0 0 .4em}h3{font-size:24px;line-height:1.2;margin:.5em 0 .2em;color:var(--yel)}p{margin:.3em 0 .8em;max-width:62ch}a{color:var(--yel)}
 video,img{display:block;width:100%}
-.top{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 22px}.top img{width:74px}
-.lang button{font:700 15px "Nunito Sans",system-ui;color:var(--cream);background:var(--ink);border:0;min-width:44px;min-height:44px;cursor:pointer}.lang button[aria-pressed=true]{background:var(--uru)}
-.hero{position:relative;min-height:min(92vh,820px);display:flex;align-items:flex-end;overflow:hidden}.hero video{position:absolute;top:0;left:0;height:82%;object-fit:cover;object-position:50% 50%}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 52%,var(--ink) 81%)}
-.hero div{position:relative;z-index:2;padding:0 22px 36px;width:100%;max-width:1120px;margin:0 auto}
 h1{font-size:clamp(42px,8vw,86px);line-height:1;margin:0 0 .2em}.hero p{font-size:21px;text-wrap:balance}
 .b{display:inline-block;background:var(--uru);color:var(--cream);font-size:23px;text-decoration:none;padding:12px 24px 14px;margin:4px 8px 4px 0;clip-path:polygon(2% 8%,30% 0,64% 6%,98% 1%,100% 52%,97% 95%,60% 100%,28% 94%,1% 99%,0 48%)}.b:hover,.b:focus-visible{background:#d23c25}.b.s{background:var(--cream);color:var(--ink)}
 section{max-width:1120px;margin:0 auto;padding:56px 22px 20px}
@@ -22,15 +19,42 @@ section{max-width:1120px;margin:0 auto;padding:56px 22px 20px}
 .two{display:grid;grid-template-columns:1.15fr 1fr;gap:34px;align-items:center}
 .far{grid-template-columns:1fr 2fr}.four{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.four h3{font-size:21px}.four p{font-size:16px}
 footer{max-width:1120px;margin:40px auto 0;padding:20px 22px 50px;border-top:2px solid var(--uru);font-size:16px}footer a{display:inline-block;padding:8px 14px 8px 0}
-@media(max-width:760px){.steps,.two,.far{grid-template-columns:1fr}.four{grid-template-columns:1fr 1fr}.hero{min-height:0;display:block}.hero video{position:static;height:52vh;min-height:300px;object-position:50% 100%}.hero:after{inset:0 0 auto;height:max(52vh,300px);background:linear-gradient(transparent 62%,var(--ink) 99%)}.hero div{padding-top:6px;margin-top:-26px}}
+@media(max-width:760px){.steps,.two,.far{grid-template-columns:1fr}.four{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(min-width:600px) and (max-width:1199px){.w{height:auto!important}.w .ch{height:440px;flex:none!important}}.wh{margin:9px var(--g) 0;font-size:15px;line-height:1.3;font-weight:700;text-align:center;text-wrap:balance;max-width:none;flex:none}.jo input::placeholder{color:#5b5546;opacity:1}.jo p.w8{font-size:15px;line-height:1.35;min-height:0;padding:4px 0}
+.w{--g:12px;display:flex;flex-direction:column;height:calc(100svh - 40px);min-height:640px;max-width:none;padding:0;margin:0}
+.w button,.w input{font:inherit;color:inherit;border:0;cursor:pointer}.w .t,.w .t button{font-family:"Lilita One",system-ui,sans-serif;font-weight:400;letter-spacing:.3px}
+.hd{display:flex;align-items:center;gap:10px;height:52px;padding:0 var(--g);flex:none}.hd img{width:38px}.hd h1{font-size:20px;margin:0;white-space:nowrap}.hd .lv{display:flex;align-items:center;gap:7px;font-weight:800;font-size:14px;white-space:nowrap}.hd .lv:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--uru);box-shadow:0 0 0 3px rgba(184,50,31,.35)}
+.lg{margin-left:auto;position:relative}.lg button{background:var(--ink);min-width:44px;min-height:44px;font-weight:800;font-size:15px}#lb{background:#272a38;padding:0 12px}#lb:after{content:" ▾";font-size:12px}.lg button[aria-pressed=true]{background:var(--uru)}
+.ia{background:var(--cream);color:var(--ink);padding:8px var(--g);font-size:15px;line-height:1.3;display:flex;gap:10px;align-items:center;flex:none}.ia a{flex:none;background:var(--ink);color:var(--cream);padding:10px 14px;text-decoration:none;font-weight:800}
+.pl{aspect-ratio:16/9;background:#000;position:relative;flex:none}.pl iframe,.fr iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0}.pl.still{background:#000 url(home/aldeia-ao-anoitecer.jpg) center/cover;display:grid;place-items:center}
+.sw{display:flex;height:44px;background:#272a38;flex:none}.sw button{flex:1;background:none;font-size:18px}.sw button[aria-pressed=true]{background:var(--yel);color:var(--ink)}
+.go,.sn{background:var(--cream)!important;color:var(--ink)!important;text-decoration:none;text-align:center}.go{font-size:21px;padding:11px 28px 13px;clip-path:polygon(2% 8%,30% 0,64% 6%,98% 1%,100% 52%,97% 95%,60% 100%,28% 94%,1% 99%,0 48%)}
+.sn{height:44px;margin:8px var(--g) 0;font-size:19px;flex:none}
+.jo{margin:8px var(--g) 0;flex:none;min-height:60px}.jo a,.jo form button{background:var(--uru);color:var(--cream);text-decoration:none}.jo>a{display:grid;place-items:center;height:60px;font-size:27px;clip-path:polygon(1% 8%,30% 0,64% 6%,99% 1%,100% 52%,98% 95%,60% 100%,28% 94%,1% 99%,0 48%)}
+.jo form{display:flex;height:60px}.jo input,.wr input{flex:1;min-width:0;background:var(--cream);color:var(--ink);padding:0 14px;border-radius:0}.jo form button{padding:0 22px;font-size:23px}.jo p{margin:0;min-height:60px;display:grid;place-items:center;text-align:center;font-size:19px;color:var(--yel);max-width:none}.jo small{display:block;text-align:center;font-size:14px;line-height:1.3;padding-top:4px}
+.w .ch{max-width:none;padding:0;display:flex;flex-direction:column;flex:1;min-height:0;margin:8px 0 0;background:#0b0e0f}.fr{flex:1;position:relative;overflow:hidden;display:grid;place-items:center;min-height:0}.ch.kick .fr iframe{height:calc(100% + 116px)}
+.wr{display:flex;height:48px;flex:none}.wr button{background:var(--uru);padding:0 18px;font-size:18px}.wl{display:block;flex:none;background:#272a38;color:var(--yel);padding:12px var(--g);text-decoration:none;font-size:16px}.no{margin:0;padding:3px var(--g);font-size:13px;color:var(--yel);background:#272a38;flex:none;max-width:none}.no button{background:none;text-decoration:underline;padding:0}
+[hidden]{display:none!important}:focus-visible{outline:3px solid var(--yel);outline-offset:-3px}.vo{padding-top:4px}.big{font:34px "Lilita One";color:var(--cream)}
+.w~main section{max-width:1120px}main .vo{padding-top:6px}
+@media(min-width:1200px){.w{--g:20px;display:grid;height:auto;min-height:0;max-width:calc((100svh - 190px)*1.7778 + 380px);margin:0 auto;padding:0 20px;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:auto auto auto auto;column-gap:16px}
+.hd,.ia{grid-column:1/3}.hd{height:66px;padding:0}.hd img{width:50px}.hd h1{font-size:28px}.pl{grid-column:1}.hd{grid-row:1}.ia{grid-row:2}.w .ch{grid-column:2;grid-row:3/5;margin:0}.pl{grid-row:3}.un{grid-row:4;grid-column:1;display:grid;grid-template-columns:auto auto 1fr;gap:12px;align-items:start;padding-top:12px}.sw{height:60px}.sw button{padding:0 20px;font-size:20px}.sn{margin:0;height:60px;padding:0 20px;font-size:20px}.jo{margin:0 0 0 auto;width:min(100%,430px)}}
+@media(min-width:1200px){main{max-width:calc((100svh - 190px)*1.7778 + 380px);margin:0 auto}main section,.w~main section,footer{max-width:none;padding-left:20px;padding-right:20px}.w{height:auto}.wh{grid-column:1/3;grid-row:2;margin:0;text-align:left;font-size:18px}.jo{grid-column:3;grid-row:1/3}}@media(max-width:1199px){.un{display:contents}.jo input{font-size:17px}.jo form button{padding:0 14px;font-size:20px}}
 </style></head><body>
-<header class="top"><img src="logo.png" alt="Amazônia 1499"><div class="lang" role="group" aria-label="Idioma · Language"><button data-k="pt">PT</button><button data-k="en">EN</button><button data-k="es">ES</button></div></header>
-<div class="hero"><video autoplay muted loop playsinline poster="home/fogueira-topo.jpg" src="home/fogueira-topo.mp4" aria-hidden="true"></video><div>
-<h1>Amazônia 1499</h1>
-<p><span lang="pt">Uma aldeia na Amazônia de 1499, ao vivo dia e noite. Só falta você: siga, e uma pessoa sua chega lá.</span><span lang="en">A village in the Amazon of 1499, live day and night. Only you are missing: follow, and a person of yours arrives.</span><span lang="es">Una aldea en la Amazonía de 1499, en vivo día y noche. Solo faltas tú: sigue el canal, y una persona tuya llega allí.</span></p>
-<a class="b" href="links?s=site"><span lang="pt">Assistir ao vivo</span><span lang="en">Watch live</span><span lang="es">Ver en vivo</span></a><a class="b s" href="#entrar"><span lang="pt">Como entrar</span><span lang="en">How to join</span><span lang="es">Cómo entrar</span></a></div></div>
-<main>
+<div class="w" id="w">
+<header class="hd"><img src="logo.png" alt=""><h1>Amazônia 1499</h1><span class="lv"><span lang="pt">ao vivo</span><span lang="en">live</span><span lang="es">en vivo</span></span><div class="lg lang" role="group" aria-label="Idioma · Language"><button id="lb" aria-expanded="false">PT</button><button data-k="pt">PT</button><button data-k="en">EN</button><button data-k="es">ES</button></div></header>
+<div class="ia" id="ia" hidden><span id="iat"></span><a id="iab"></a></div>
+<div class="pl" id="pl"></div>
+<div class="un"><div class="sw t" role="group" aria-label="Onde assistir · Where to watch"><button data-p="kick">Kick</button><button data-p="youtube">YouTube</button><button data-p="twitch">Twitch</button></div>
+<button class="sn t" id="sn"><span lang="pt">Ligar o som</span><span lang="en">Turn on the sound</span><span lang="es">Activar el sonido</span></button>
+<p class="wh" id="wh"><span lang="pt">Uma aldeia na Amazônia de 1499. Cada seguidor é uma pessoa.</span><span lang="en">A village in the Amazon of 1499. Every follower is a person.</span><span lang="es">Una aldea en la Amazonía de 1499. Cada seguidor es una persona.</span></p>
+<div class="jo" id="jo" aria-live="polite"></div></div>
+<section class="ch" id="ch" aria-label="Chat"><div class="fr" id="fr"></div>
+<div id="kw"><a class="wl" id="li" href="#"><span lang="pt">Entrar com a Kick para escrever</span><span lang="en">Sign in with Kick to write</span><span lang="es">Inicia sesión con Kick para escribir</span></a><p class="no" id="no" role="status" hidden></p>
+<form class="wr" id="wf" hidden><input id="wt" maxlength="500" autocomplete="off" aria-label="Mensagem · Message"><button class="t"><span lang="pt">Enviar</span><span lang="en">Send</span><span lang="es">Enviar</span></button></form></div></section></div>
+
+<main id="mais">
+<section class="vo"><h2><span lang="pt">A votação de hoje</span><span lang="en">Tonight's vote</span><span lang="es">La votación de hoy</span></h2><p><b class="big">18:00</b> <span lang="pt">na Hora da Amazônia</span><span lang="en">Amazon Time</span><span lang="es">Hora de la Amazonía</span><span id="lt"></span>. <span lang="pt">O chat escolhe o espírito que cuida da aldeia.</span><span lang="en">The chat chooses the spirit that watches over the village.</span><span lang="es">El chat elige el espíritu que cuida de la aldea.</span></p></section>
 <section id="entrar"><h2><span lang="pt">Entre na aldeia</span><span lang="en">Join the village</span><span lang="es">Entra en la aldea</span></h2>
 <div class="steps">
 <div><div class="n">1</div><h3><span lang="pt">Siga o canal</span><span lang="en">Follow the channel</span><span lang="es">Sigue el canal</span></h3><p><span lang="pt">Uma pessoa nova chega à aldeia.</span><span lang="en">A new person arrives in the village.</span><span lang="es">Una persona nueva llega a la aldea.</span></p><a class="b s" href="kick?s=home"><span lang="pt">Seguir na Kick</span><span lang="en">Follow on Kick</span><span lang="es">Seguir en Kick</span></a><p><span lang="pt">Já usa a Twitch? <a href="https://www.twitch.tv/amazonia1499">Siga por lá.</a> No YouTube: cada inscrito = uma pessoa da aldeia.</span><span lang="en">Already on Twitch? <a href="https://www.twitch.tv/amazonia1499">Follow there.</a> On YouTube: each subscriber = one villager.</span><span lang="es">¿Ya usas Twitch? <a href="https://www.twitch.tv/amazonia1499">Síguenos allí.</a> En YouTube: cada suscriptor = una persona de la aldea.</span></p></div>
@@ -54,11 +78,62 @@ footer{max-width:1120px;margin:40px auto 0;padding:20px 22px 50px;border-top:2px
 <a href="https://kick.com/amazonia1499/chat">Kick</a><a href="https://www.youtube.com/@amazonia1499">YouTube</a><a href="https://www.twitch.tv/amazonia1499">Twitch</a><a href="https://www.instagram.com/amazonia1499/">Instagram</a><a href="https://www.tiktok.com/@amazonia.1499">TikTok</a><br>
 <a href="privacy.html">Privacidade · Privacy</a><a href="terms.html">Termos · Terms</a><a href="mailto:amazonia1499live@gmail.com">amazonia1499live@gmail.com</a></footer>
 <script>
-(function(){var d=document.documentElement,B=[].slice.call(document.querySelectorAll('.lang button'));
-function set(l){d.dataset.l=l;d.lang=l=='pt'?'pt-BR':l;B.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k==l)})}
-var n=(navigator.language||'pt').slice(0,2).toLowerCase();set(n=='pt'?'pt':n=='es'?'es':'en');
-B.forEach(function(b){b.onclick=function(){set(b.dataset.k)}});
-var still=matchMedia('(prefers-reduced-motion:reduce)').matches,V=document.querySelectorAll('video');
-if(still){V.forEach(function(v){v.removeAttribute('autoplay');v.pause()});return}
-if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.play().catch(function(){});else e.target.pause()})},{rootMargin:'100px'});V.forEach(function(v){o.observe(v)})}})();
+(function(){'use strict';
+var API='https://ccothxkqutxcsvdnbjjz.supabase.co/functions/v1/',BACK=location.hostname=='amazonia1499.com'?3:2,YTIN=1/* our YouTube broadcast may play on other pages (embeddable); 0 = a button to YouTube instead */;
+var $=function(i){return document.getElementById(i)},d=document.documentElement,host=location.hostname,ua=navigator.userAgent,wide=matchMedia('(min-width:900px)').matches,cur='',yt=null,name='',loud=0,step='',who='',tm=0,q=new URLSearchParams(location.search),src='';
+var U={kick:'https://kick.com/amazonia1499/chat',youtube:'https://www.youtube.com/@amazonia1499?sub_confirmation=1',twitch:'https://www.twitch.tv/amazonia1499'};
+var W={pt:{fo:{kick:'Seguir na Kick',youtube:'Inscrever-se no YouTube',twitch:'Seguir na Twitch'},open:{youtube:'Abrir no YouTube',twitch:'Abrir na Twitch'},chat:'Abrir o chat no YouTube',join:'Entrar na aldeia',how:'Siga na Kick, e alguém chega à aldeia com o seu nome. Criar conta é rapidinho.',fw:'Siga, e mais uma pessoa chega à aldeia.',wt:'Escreva no chat',nm:'Seu nome na aldeia',in:'Dar meu nome',ns:'Escrevemos !entrar e o seu nome no chat por você.',wait:'Está no chat! Já segue o canal? Então uma pessoa da aldeia recebe o nome {0}, se ele estiver livre. Ainda não? Siga, e ela chega com esse nome.',here:'{0} está na aldeia!',as:'Você escreve como ',out:'Sair',login:'Sua sessão expirou. Entre de novo.',slow:'Um instante, e já dá para escrever de novo.',refusedByKick:'A Kick não aceitou a mensagem. Siga o canal e tente de novo.',no:'A entrada não deu certo. Tente de novo.',bad:'A mensagem não foi enviada. Tente de novo.',sent:'Enviado!',at:', aqui às ',ia:'Para entrar com o Google, abra esta página no navegador.',ib:'Abrir no navegador',ii:'Toque nos três pontinhos e escolha “Abrir no navegador externo”.',cmd:'!entrar '},
+en:{fo:{kick:'Follow on Kick',youtube:'Subscribe on YouTube',twitch:'Follow on Twitch'},open:{youtube:'Open on YouTube',twitch:'Open on Twitch'},chat:'Open the chat on YouTube',join:'Join the village',how:'Follow on Kick, and someone arrives with your name. Making an account is quick.',fw:'Follow, and one more person arrives in the village.',wt:'Write in the chat',nm:'Your name in the village',in:'Give my name',ns:'We write !join and your name in the chat for you.',wait:"It's in the chat! Already following? Then someone in the village gets the name {0}, if it is free. Not yet? Follow, and they arrive with that name.",here:'{0} is in the village!',as:'You are writing as ',out:'Sign out',login:'Your sign-in has expired. Please sign in again.',slow:'One moment, then you can write again.',refusedByKick:'Kick did not accept the message. Follow the channel and try again.',no:'The sign-in did not work. Please try again.',bad:'The message was not sent. Please try again.',sent:'Sent!',at:', here at ',ia:'To sign in with Google, open this page in your browser.',ib:'Open in browser',ii:'Tap the three dots and choose “Open in external browser”.',cmd:'!join '},
+es:{fo:{kick:'Seguir en Kick',youtube:'Suscribirse en YouTube',twitch:'Seguir en Twitch'},open:{youtube:'Abrir en YouTube',twitch:'Abrir en Twitch'},chat:'Abrir el chat en YouTube',join:'Entrar en la aldea',how:'Síguenos en Kick, y llega alguien con tu nombre. Crear la cuenta es rápido.',fw:'Síguenos, y llega una persona más a la aldea.',wt:'Escribe en el chat',nm:'Tu nombre en la aldea',in:'Dar mi nombre',ns:'Escribimos !entrar y tu nombre en el chat por ti.',wait:'¡Ya está en el chat! ¿Ya sigues el canal? Entonces alguien de la aldea recibe el nombre {0}, si está libre. ¿Todavía no? Síguenos, y llega con ese nombre.',here:'¡{0} está en la aldea!',as:'Escribes como ',out:'Salir',login:'Tu sesión expiró. Vuelve a entrar.',slow:'Un momento, y ya puedes escribir otra vez.',refusedByKick:'Kick no aceptó el mensaje. Sigue el canal e inténtalo de nuevo.',no:'No se pudo iniciar sesión. Inténtalo de nuevo.',bad:'El mensaje no se envió. Inténtalo de nuevo.',sent:'¡Enviado!',at:', aquí a las ',ia:'Para entrar con Google, abre esta página en el navegador.',ib:'Abrir en el navegador',ii:'Toca los tres puntos y elige “Abrir en el navegador externo”.',cmd:'!entrar '}};
+var T=function(){return W[d.dataset.l]},f0=function(s,x){return s.replace('{0}',x)};
+function store(k,v){try{if(v===undefined)return sessionStorage.getItem(k);if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch(e){return null}}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+function out(h,c,x){var a=el('a',c,x);a.href=h;a.target='_blank';a.rel='noopener';return a}
+/* counted without names, cookies or addresses (functions/go): opened, sound, join, signed in, name written, follow. Only on the real address */
+function count(l){if(host!='amazonia1499.com')return;var z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}var b=JSON.stringify({k:'go',l:l,s:src,z:z,r:document.referrer});if(!(navigator.sendBeacon&&navigator.sendBeacon(API+'go',new Blob([b],{type:'text/plain'}))))fetch(API+'go',{method:'POST',body:b,keepalive:true}).catch(function(){})}
+function post(b){b.w=store('w');return fetch(API+'watch',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json()}).then(function(j){if(j.w)store('w',j.w);if(j.error=='login'){store('w',null);step='';sign()}return j}).catch(function(){return{error:'bad'}})}
+function frame(box,src,title){var f=el('iframe');f.src=src;f.title=title;f.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';box.replaceChildren(f)}
+function player(){var p=$('pl'),t=T(),apart=cur=='youtube'&&!YTIN||cur=='twitch'&&!wide,m='muted='+(loud?'false':'true');p.classList.toggle('still',apart);$('sn').hidden=apart||loud||cur=='youtube';
+ if(apart)p.replaceChildren(out(cur=='youtube'?yurl():U.twitch,'go t',t.open[cur]));
+ else frame(p,cur=='kick'?'https://player.kick.com/amazonia1499?autoplay=true&'+m:cur=='twitch'?'https://player.twitch.tv/?channel=amazonia1499&autoplay=true&'+m+'&parent='+host:'https://www.youtube.com/embed/'+yt+'?autoplay=1&mute=1','Amazônia 1499')}
+function yurl(){return yt?'https://www.youtube.com/watch?v='+yt:'https://www.youtube.com/@amazonia1499/live'}
+function chat(){var c=$('ch'),r=$('fr');c.className='ch '+cur;$('kw').hidden=cur!='kick';
+ if(cur=='kick')frame(r,'https://kick.com/popout/amazonia1499/chat','Chat');
+ else if(cur=='twitch'&&wide)frame(r,'https://www.twitch.tv/embed/amazonia1499/chat?darkpopout&parent='+host,'Chat');
+ else if(cur=='youtube'&&wide&&yt)frame(r,'https://www.youtube.com/live_chat?v='+yt+'&embed_domain='+host+'&dark_theme=1','Chat');
+ else r.replaceChildren(out(cur=='youtube'?yurl():U.twitch,'go t',cur=='youtube'?T().chat:T().open.twitch))}
+/* the one red place under the player: join, then follow, then the name, then the arrival; never two of them at once */
+function red(){var j=$('jo'),t=T(),a;if(cur!='kick'){a=out(U[cur],'t',t.fo[cur]);j.replaceChildren(a);return}
+ if(!store('w')){a=el('a','t',t.join);a.href='#';a.onclick=login;j.replaceChildren(a,el('small','',t.how));return}
+ if(step=='here'){j.replaceChildren(el('p','t',f0(t.here,who)));return}
+ if(step=='wait'){j.replaceChildren(el('p','w8',f0(t.wait,who)));return}
+ if(step=='name'){var f=el('form'),i=el('input'),b=el('button','t',t.in);i.placeholder=t.nm;i.setAttribute('aria-label',t.nm);i.maxLength=29;i.autocomplete='off';i.value=who;f.append(i,b);f.onsubmit=function(e){e.preventDefault();var n=i.value.replace(/[^\p{L}' -]/gu,'').trim();if(!n)return;b.disabled=true;
+   post({text:t.cmd+n}).then(function(r){b.disabled=false;if(r.ok){who=n;step='wait';count('w-name');red();watchFor(0)}else say(T()[r.error]||T().bad)})};j.replaceChildren(f,el('small','',t.ns));return}
+ a=out(U.kick,'t',t.fo.kick);a.addEventListener('click',function(){count('w-follow');setTimeout(function(){step='name';red()},600)});j.replaceChildren(a,el('small','',t.fw))}
+/* only what is true: the person is asked for in the village itself (functions/watch, me) */
+function watchFor(n){clearTimeout(tm);if(!store('w')||n>40)return;post({me:1}).then(function(r){if(r.person){who=r.person;step='here';red();return}if(n>=0)tm=setTimeout(function(){watchFor(n+1)},15e3);else red()})}
+function say(x){var n=$('no');n.hidden=false;n.textContent=x;clearTimeout(say.t);say.t=setTimeout(sign,4000)}
+function sign(){$('wt').placeholder=T().wt;var on=!!store('w'),n=$('no');$('li').hidden=on;$('wf').hidden=!on;n.hidden=!on;if(on){n.replaceChildren(T().as+name+' · ');var b=el('button','',T().out);b.type='button';b.onclick=function(){store('w',null);store('name',null);clearTimeout(tm);step='';who='';sign();red()};n.append(b)}else red()}
+function login(e){e.preventDefault();count('w-join');var n=Array.from(crypto.getRandomValues(new Uint8Array(12)),function(x){return x.toString(16).padStart(2,'0')}).join('');store('n',n);location.href=API+'oauth?login=kick&back='+BACK+'&n='+n}
+/* Instagram's and TikTok's own browser: Google refuses its sign-in there, so the page offers the real browser */
+var app=/Instagram|FBAN|FBAV|musical_ly|TikTok|Bytedance/i.test(ua),ios=/iPhone|iPad|iPod/i.test(ua);
+function inapp(){if(!app)return;var u=host+location.pathname+location.search;$('ia').hidden=false;$('iat').textContent=T().ia+(ios?' '+T().ii:'');$('iab').hidden=ios;$('iab').textContent=T().ib;$('iab').href='intent://'+u+'#Intent;scheme=https;S.browser_fallback_url='+encodeURIComponent('https://'+u)+';end'}
+function pick(p){if(p==cur)return;if(cur)count('w-'+(p=='kick'?'kk':p=='twitch'?'tw':'yt'));cur=p;document.querySelectorAll('.sw button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.p==p)});$('wh').hidden=p=='youtube'/* never beside an invitation to subscribe (YouTube's rules) */;player();chat();red();
+ if(p=='youtube'&&yt===null){yt='';fetch(API+'watch').then(function(r){return r.json()}).then(function(j){if(/^[\w-]{11}$/.test(j.yt||'')){yt=j.yt;if(cur=='youtube'){player();chat()}}}).catch(function(){})}}
+function lang(l,first){d.dataset.l=l;d.lang=l=='pt'?'pt-BR':l;document.querySelectorAll('.lg button[data-k]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k==l);b.hidden=!wide});$('lb').textContent=l.toUpperCase();$('lb').hidden=wide;$('lb').setAttribute('aria-expanded','false');
+ var n=new Date(),v=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate(),22));$('lt').textContent=n.getTimezoneOffset()==240?'':T().at+v.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});inapp();
+ if(first)return;red();sign();if(cur!='kick'){player();chat()}}
+/* back from Kick: the locked key stands behind the #, the word n proves this window asked for it */
+var h=new URLSearchParams(location.hash.slice(1)),back=h.get('w')&&h.get('n')&&h.get('n')===store('n');if(back){store('w',h.get('w'));store('name',h.get('name')||'')}
+var bad=h.get('e');if(back||bad||h.get('w'))history.replaceState(null,'',location.pathname+location.search);if(back||bad)store('n',null);name=store('name')||'';
+var l=(navigator.language||'pt').slice(0,2).toLowerCase();lang(l=='pt'||l=='es'?l:'en',1);
+document.querySelectorAll('.lg button[data-k]').forEach(function(b){b.onclick=function(){lang(b.dataset.k)}});
+$('lb').onclick=function(){var K=['pt','en','es'];lang(K[(K.indexOf(d.dataset.l)+1)%3])};
+document.querySelectorAll('.sw button').forEach(function(b){b.onclick=function(){pick(b.dataset.p)}});
+$('sn').onclick=function(){loud=1;count('w-sound');player()};$('li').onclick=login;
+var busy=0;$('wf').onsubmit=function(e){e.preventDefault();var i=$('wt'),t=i.value.trim();if(!t||busy)return;busy=1;post({text:t}).then(function(j){busy=0;if(j.ok){i.value='';say(T().sent)}else say(T()[j.error]||T().bad);i.focus()})};
+src=q.get('s')||store('s')||'site';store('s',src);count(back?'w-in':'w-open');pick('kick');sign();if(back||store('w'))watchFor(-1);if(bad&&bad!='cancel')say(T().no);
+var still=matchMedia('(prefers-reduced-motion:reduce)').matches,V=document.querySelectorAll('main video');
+if('IntersectionObserver' in window&&!still){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.play().catch(function(){});else e.target.pause()})},{rootMargin:'100px'});V.forEach(function(v){o.observe(v)})}
+})();
 </script></body></html>

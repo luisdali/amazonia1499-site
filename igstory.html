@@ -1,36 +1,5 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><title>Amazônia 1499 · Links</title><meta name="description" content="Assista ao vivo 24h e entre na aldeia. Watch live 24/7 and join the village.">
-<style>
-main{max-width:520px;text-align:center;padding-top:28px}.logo{width:132px}h1{margin:.1em 0 0}
-.live{display:inline-block;background:var(--uru);color:var(--cream);font:22px "Lilita One",system-ui;padding:6px 18px 8px;border-radius:5px 14px 6px 12px;margin:6px 0 4px}
-.live i{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--yel);margin-right:8px;vertical-align:1px;animation:p 1.4s infinite}@keyframes p{50%{opacity:.25}}
-.sub{margin:6px 0 18px;font-size:16px}.btns{display:flex;flex-direction:column;gap:12px;margin:10px 0 8px}
-.btns a{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;background:var(--cream);color:var(--ink);font:24px "Lilita One",system-ui;padding:14px 20px 16px;border-radius:6px 16px 7px 13px;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--uru)}
-.btns a:nth-child(2n){border-radius:14px 6px 15px 7px}.btns a small{font:700 14px "Nunito Sans",system-ui;opacity:.75;color:var(--ink)}
-.btns a:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--uru)}.btns a.ig{background:var(--ochre)}.btns a.pn{background:var(--yel)}
-.how{background:#2a2c38;border-radius:12px 5px 13px 6px;padding:14px 18px;margin:22px 0 0;text-align:left;font-size:16px}.how b{color:var(--yel)}
-nav{text-align:center}
-</style></head><body><main>
-<img class="logo" src="logo.png" alt="Amazônia 1499">
-<h1>Amazônia 1499</h1>
-<div class="live"><i></i>Ao vivo 24h · Live 24/7</div>
-<p class="sub">Uma aldeia na Amazônia de 1499. Cada seguidor vira uma pessoa na aldeia.<br><span class="en">A village in the Amazon of 1499. Every follower becomes a person in the village.</span></p>
-<div class="btns">
-<a data-l="kk" href="https://kick.com/amazonia1499/chat">Kick <small>assistir e entrar · watch and join</small></a>
-<a data-l="yt" href="https://www.youtube.com/channel/UCs7IBCsr4fPctSAHsaMPsVw/live">YouTube <small>assistir · watch</small></a>
-<a data-l="tw" href="https://www.twitch.tv/amazonia1499">Twitch <small>assistir · watch</small></a>
-<a data-l="tt" href="https://www.tiktok.com/@amazonia.1499">TikTok <small>clipes · clips</small></a>
-<a data-l="ig" class="ig" href="https://www.instagram.com/amazonia1499/">Instagram <small>clipes · clips</small></a>
-<a data-l="pn" class="pn" href="novidades/">Novidades <small>o que mudou · patch notes</small></a>
-</div>
-<div class="how"><b>Como entrar:</b> abra a live e digite <b>!entrar SeuNome</b> no chat para dar o seu nome a alguém da aldeia. Na Kick e na Twitch, siga o canal antes.<br><span class="en"><b>How to join:</b> open the stream and type <b>!join YourName</b> in the chat to give someone in the village your name. On Kick and Twitch, follow the channel first.</span></div>
-<nav><a href="index.html">Sobre · About</a> · <a href="privacy.html">Privacidade · Privacy</a></nav>
-</main>
-<script>
-// Counts a visit and which platform is chosen (functions/go; no cookies, no IP kept). s = where the link was posted:
-// ?s=ig, or the short address itself (amazonia1499.com/ig is a copy of this page, made by patch-notes/to-site.mjs).
-(function(){var G='https://ccothxkqutxcsvdnbjjz.supabase.co/functions/v1/go',q=new URLSearchParams(location.search),s=q.get('s')||(location.pathname.match(/\/(ig|igstory|yt|tw|kk|tt)(?:\.html)?\/?$/)||[])[1]||'',z='';
-try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
-function send(o){o.s=s;o.z=z;o.r=document.referrer;var b=JSON.stringify(o);if(!(navigator.sendBeacon&&navigator.sendBeacon(G,new Blob([b],{type:'text/plain'}))))fetch(G,{method:'POST',body:b,keepalive:true}).catch(function(){})}
-send({k:'view'});
-document.querySelectorAll('.btns a').forEach(function(a){a.addEventListener('click',function(){send({k:'go',l:a.dataset.l})})});})();
-</script></body></html>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Amazônia 1499 · uma aldeia ao vivo 24h</title>
+<meta property="og:title" content="Amazônia 1499 · uma aldeia ao vivo 24h"><meta property="og:description" content="Siga e dê o seu nome a alguém da aldeia. · Follow, and give someone in the village your name."><meta property="og:type" content="website"><meta property="og:url" content="https://amazonia1499.com/"><meta property="og:image" content="https://amazonia1499.com/home/compartilhar.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Gente em volta da fogueira, à noite"><meta property="og:site_name" content="Amazônia 1499"><meta property="og:locale" content="pt_BR"><meta name="twitter:card" content="summary_large_image">
+<script>var q=new URLSearchParams(location.search);if(!q.get('s'))q.set('s','igstory');location.replace('/?'+q)</script>
+<noscript><meta http-equiv="refresh" content="0;url=/?s=igstory"></noscript>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1d1f2a;font:20px sans-serif}a{color:#e6cfa0}</style></head><body><a href="/?s=igstory">amazonia1499.com</a></body></html>
