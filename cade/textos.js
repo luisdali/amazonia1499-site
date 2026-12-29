@@ -56,8 +56,8 @@ pedidos:{
  sapos:{t:['Faça os três sapos cantarem juntos.','Get the three toads to sing together.','Haz que los tres sapos canten juntos.'],n:3}},
 pedidos2:{
  alvo:{t:['Ajude o menino do arco a acertar o alvo, três vezes.','Help the boy with the bow hit the target, three times.','Ayuda al niño del arco a dar en el blanco, tres veces.'],n:3},
- garca:{t:['Faça a garça pescar.','Get the heron to fish.','Haz pescar a la garza.'],n:1},
- cacos:{t:['Ache cinco cacos de pote antigo dentro da terra.','Find five old pieces of pots inside the earth.','Encuentra cinco pedazos de vasijas antiguas dentro de la tierra.'],n:5},
+ garca:{t:['Faça a garça pescar.','Get the heron to fish.','Haz que la garza pesque.'],n:1},
+ cacos:{t:['Ache cinco cacos de pote antigo dentro da terra.','Find five pieces of old pots in the earth.','Encuentra cinco pedazos de vasijas antiguas dentro de la tierra.'],n:5},
  peixes:{t:['Cumprimente os sete peixes do rio.','Say hello to the seven fish in the river.','Saluda a los siete peces del río.'],n:7},
  banho:{t:['Faça as duas crianças do rio jogarem água ao mesmo tempo.','Get the two children in the river to splash at the same time.','Haz que los dos niños del río salpiquen al mismo tiempo.'],n:2}},
 

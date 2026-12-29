@@ -38,7 +38,9 @@ G.monta=draw=>{base=document.createElement('canvas');bx=-170*PX-30;by=-30;base.w
 
 let W=0,H=0,D=1,zmin=1,zmax=3;const cam=G.cam;let goal=null;
 G.fit=()=>{D=Math.min(devicePixelRatio||1,small?2:2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;const p=W/H;G.box={x0:-740,x1:865,y0:-425,y1:905};const b=G.box,ub=W<700?150:120;zmin=Math.min(W/(b.x1-b.x0),(H-ub)/(b.y1-b.y0-90));zmax=Math.max(2.6,zmin*3.2);document.body.classList.toggle('alto',p<1);segura()};
-const segura=()=>{const b=G.box;cam.z=clamp(cam.z,zmin,zmax);const w=W/2/cam.z,h=H/2/cam.z,m=70;const lo=(a,b2,s,v)=>b2-a<2*s-2*m?(a+b2)/2:clamp(v,a+s-m,b2-s+m);cam.x=lo(b.x0,b.x1,w,cam.x);cam.y=lo(b.y0,b.y1+(W<700?150:110)/cam.z,h,cam.y)};
+G.desce=0;const lo=(a,b2,s,v,m=70)=>b2-a<2*s-2*m?(a+b2)/2:clamp(v,a+s-m,b2-s+m),altura=(y,z)=>lo(G.box.y0,G.box.y1+(W<700?150:110)/z,H/2/z,y);
+const segura=()=>{const b=G.box;cam.z=clamp(cam.z,zmin,zmax);cam.x=lo(b.x0,b.x1,W/2/cam.z,cam.x);cam.y=altura(cam.y,cam.z)-G.desce/cam.z};
+G.linha=Y=>(Y-altura((G.box.y0+G.box.y1)/2+40,zmin))*zmin+H/2+G.desce;
 G.zmin=()=>zmin;G.vai=(x,y,z,d=1.1)=>{goal={x0:cam.x,y0:cam.y,z0:cam.z,x,y,z:clamp(z||cam.z,zmin,zmax),t:0,d}};G.inteiro=(d=1)=>G.vai((G.box.x0+G.box.x1)/2,(G.box.y0+G.box.y1)/2+40,zmin,d);
 G.tela=(X,Y)=>[(X-cam.x)*cam.z+W/2,(Y-cam.y)*cam.z+H/2];G.mundo=(x,y)=>[(x-W/2)/cam.z+cam.x,(y-H/2)/cam.z+cam.y];
 const zoomAt=(x,y,f)=>{goal=null;const[a,b]=G.mundo(x,y);cam.z=clamp(cam.z*f,zmin,zmax);cam.x=a-(x-W/2)/cam.z;cam.y=b-(y-H/2)/cam.z;segura()};G.zoom=f=>zoomAt(W/2,H/2,f);G.zoomEm=zoomAt;G.anda=(dx,dy)=>{goal=null;cam.x-=dx/cam.z;cam.y-=dy/cam.z;segura()};
