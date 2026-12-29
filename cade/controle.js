@@ -14,7 +14,7 @@ const passa=d=>{const A=G.fase=='album';if(G.fase!='jogo'&&!A)return;const b=A?[
 const passo=now=>{requestAnimationFrame(passo);const dt=Math.min(.05,(now-last)/1000||0);last=now;let p=null;try{p=[...navigator.getGamepads()].filter(q=>q&&q.connected&&q.mapping=='standard').sort((a,b)=>b.timestamp-a.timestamp)[0]}catch(e){}if(!p||!document.body.dataset.ok||document.hidden){ant=[];return}
  const B=p.buttons.map(b=>b.pressed||b.value>.5),novo=i=>B[i]&&!ant[i];let[lx,ly]=eixo(p.axes[0],p.axes[1]);const[rx,ry]=eixo(p.axes[2],p.axes[3]);lx+=((B[15]|0)-(B[14]|0))*.35;ly+=((B[13]|0)-(B[12]|0))*.35;
  if(lx||ly||rx||ry||B.some((b,i)=>b&&!ant[i]))liga(1);if(!on){ant=B;return}
- if(!dito&&G.fase=='jogo'){dito=1;const g=$('guia');g.textContent=G.lang?T.ui.guiaControle[1]:T.ui.guiaControle[0];g.hidden=false;setTimeout(()=>g.hidden=true,9000)}
+ if(!dito&&G.fase=='jogo'){dito=1;const g=$('guia');g.textContent=G.L(T.ui.guiaControle);g.hidden=false;setTimeout(()=>g.hidden=true,9000)}
  const V=Math.max(innerWidth,innerHeight)*.62;x+=lx*V*dt;y+=ly*V*dt;const W=innerWidth,H=innerHeight,m=46;let px=rx,py=ry;if(x<m&&lx<0||x>W-m&&lx>0)px+=lx;if(y<m&&ly<0||y>H-m&&ly>0)py+=ly;x=G.clamp(x,14,W-14);y=G.clamp(y,14,H-14);
  if(G.fase=='jogo'||G.fase=='festa'){if(px||py)G.anda(-px*V*1.1*dt,-py*V*1.1*dt);const z=(p.buttons[7]?.value||0)-(p.buttons[6]?.value||0);if(Math.abs(z)>.1)G.zoomEm(x,y,Math.exp(z*1.7*dt))}
  if(novo(0))toca();if(novo(1))volta();if(novo(2)&&G.fase=='jogo')$('bpipoca').click();if(novo(3)&&G.fase=='jogo')$('bpedidos').click();if(novo(4))passa(-1);if(novo(5))passa(1);if(novo(8)&&G.fase=='jogo')G.inteiro();if(novo(9)&&aberto('capa'))$('jogar').click();
