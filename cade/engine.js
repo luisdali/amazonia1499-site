@@ -27,6 +27,9 @@ const hits=(o,wx,wy,r)=>{const[X,Y,sx,sy]=pose(o),f=A.f[cur(o)];if(!f)return 0;c
  tx.setTransform(1,0,0,1,0,0);tx.clearRect(0,0,9,9);const k=4.5/Math.max(r,1);tx.save();tx.setTransform(k,0,0,k,4.5-wx*k,4.5-wy*k);put(tx,o);tx.restore();let D;try{D=tx.getImageData(0,0,9,9).data}catch(e){return 1}for(let i=0;i<81;i++){const a=i%9-4,b=(i/9|0)-4;if(a*a+b*b<=18&&D[i*4+3]>120)return 1}return 0};
 G.pick=(wx,wy,r)=>{let best=null;for(let i=G.O.length-1;i>=0;i--){const o=G.O[i];if(o.hid||o.item==null&&!o.guarda||o.mudo)continue;if(hits(o,wx,wy,r*1.6)){best=o;break}}if(best)return best;for(const q of[1.5,r])for(let i=G.O.length-1;i>=0;i--){const o=G.O[i];if(!o.hid&&!o.mudo&&hits(o,wx,wy,q))return o}return null};
 
+G.desenha=(g,n,t=0,meio=0)=>{const s=A.s[n],i=frameOf(s,t);if(meio){const f=A.f[i];g.translate((f[5]-f[3]/2)*.5,(f[6]-f[4]/2)*.5)}blit(g,i,1)};
+G.quadro=(g,w,h,x,y,z,o)=>{const M=()=>g.setTransform(z,0,0,z,w/2-x*z,h/2-y*z),eu=()=>g.setTransform(1,0,0,1,0,0);eu();g.globalAlpha=1;g.imageSmoothingQuality='medium';if(o.atras)o.atras();else{g.fillStyle=o.ceu;g.fillRect(0,0,w,h)}M();g.drawImage(base,bx,by,base.width/BS,base.height/BS);for(const q of[...G.O.filter(o.so),...(o.mais||[])].sort((a,b)=>key(a)-key(b))){M();g.save();put(g,q);g.restore()}eu();if(o.luz){g.globalCompositeOperation='multiply';g.fillStyle=`rgb(${o.luz})`;g.fillRect(0,0,w,h);g.globalCompositeOperation='source-over'}};
+
 const B=[],KP={folha:{c:['#1d1f2a','#2b2f52','#7a2a1a','#efe2c4'],g:60,v:70,l:1.8,s:7,f:'leaf'},agua:{c:['#efe2c4','#e6cfa0','#ffffff'],g:300,v:150,l:.8,s:4,f:'dot'},po:{c:['#e6cfa0','#cfa86e'],g:-8,v:34,l:.8,s:9,f:'puff'},semente:{c:['#b8321f','#c98a3a','#efe2c4'],g:340,v:150,l:1,s:4,f:'dot'},fumo:{c:['#efe2c4'],g:-16,v:7,l:3.2,s:9,f:'puff'},brasa:{c:['#c98a3a','#efe2c4','#b8321f'],g:-60,v:80,l:.9,s:3,f:'dot'},nota:{c:['#1d1f2a','#7a2a1a'],g:-26,v:26,l:1.7,s:9,f:'note'},brilho:{c:['#efe2c4','#c98a3a','#ffffff'],g:0,v:120,l:.9,s:8,f:'star'},pena:{c:['#b8321f','#efe2c4','#2b4fa0'],g:22,v:26,l:2.6,s:9,f:'leaf'}};
 G.solta=(k,X,Y,n=10,sp=8)=>{const q=KP[k];if(B.length>420)return;if(G.calmo)n=Math.ceil(n/3);for(let i=0;i<n;i++){const a=rnd(0,TAU),v=q.v*rnd(.35,1);B.push({q,x:X+rnd(-sp,sp),y:Y+rnd(-sp,sp)*.6,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(q.g>50?v*.9:0),t:0,l:q.l*rnd(.7,1.2),c:q.c[Math.random()*q.c.length|0],r:rnd(0,TAU),w:rnd(-4,4),s:q.s*rnd(.7,1.25)})}};
 const bits=dt=>{for(let i=B.length-1;i>=0;i--){const b=B[i],q=b.q;b.t+=dt;if(b.t>b.l){B.splice(i,1);continue}b.vy+=q.g*dt;if(q.f!='dot'){b.vx*=1-1.6*dt;b.vy*=1-1.6*dt}b.x+=b.vx*dt;b.y+=b.vy*dt;b.r+=b.w*dt;const u=b.t/b.l,a=u<.12?u/.12:1-Math.max(0,(u-.55)/.45);c.globalAlpha=a*(q.f=='puff'?.34:1);c.fillStyle=b.c;c.save();c.translate(b.x,b.y);
@@ -43,14 +46,14 @@ const segura=()=>{const b=G.box;cam.z=clamp(cam.z,zmin,zmax);cam.x=lo(b.x0,b.x1,
 G.linha=Y=>(Y-altura((G.box.y0+G.box.y1)/2+40,zmin))*zmin+H/2+G.desce;
 G.zmin=()=>zmin;G.vai=(x,y,z,d=1.1)=>{goal={x0:cam.x,y0:cam.y,z0:cam.z,x,y,z:clamp(z||cam.z,zmin,zmax),t:0,d}};G.inteiro=(d=1)=>G.vai((G.box.x0+G.box.x1)/2,(G.box.y0+G.box.y1)/2+40,zmin,d);
 G.tela=(X,Y)=>[(X-cam.x)*cam.z+W/2,(Y-cam.y)*cam.z+H/2];G.mundo=(x,y)=>[(x-W/2)/cam.z+cam.x,(y-H/2)/cam.z+cam.y];
-const zoomAt=(x,y,f)=>{goal=null;const[a,b]=G.mundo(x,y);cam.z=clamp(cam.z*f,zmin,zmax);cam.x=a-(x-W/2)/cam.z;cam.y=b-(y-H/2)/cam.z;segura()};G.zoom=f=>zoomAt(W/2,H/2,f);G.zoomEm=zoomAt;G.anda=(dx,dy)=>{goal=null;cam.x-=dx/cam.z;cam.y-=dy/cam.z;segura()};
+G.mexeu=0;const zoomAt=(x,y,f)=>{goal=null;G.mexeu++;const[a,b]=G.mundo(x,y);cam.z=clamp(cam.z*f,zmin,zmax);cam.x=a-(x-W/2)/cam.z;cam.y=b-(y-H/2)/cam.z;segura()};G.zoom=f=>zoomAt(W/2,H/2,f);G.zoomEm=zoomAt;G.anda=(dx,dy)=>{goal=null;G.mexeu++;cam.x-=dx/cam.z;cam.y-=dy/cam.z;segura()};
 
 const PT=new Map();let mov=0,pin=0,vx=0,vy=0;
-cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);PT.set(e.pointerId,[e.clientX,e.clientY]);if(PT.size==1)mov=0;else{mov=99;pin=0}vx=vy=0});
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);G.mexeu++;PT.set(e.pointerId,[e.clientX,e.clientY]);if(PT.size==1)mov=0;else{mov=99;pin=0}vx=vy=0});
 cv.addEventListener('pointermove',e=>{const p=PT.get(e.pointerId);G.mx=e.clientX;G.my=e.clientY;if(!p){G.hov=1;return}const dx=e.clientX-p[0],dy=e.clientY-p[1];p[0]=e.clientX;p[1]=e.clientY;if(PT.size==1){mov+=Math.abs(dx)+Math.abs(dy);if(mov>(e.pointerType=='mouse'?5:12)&&G.fase=='jogo'){goal=null;cam.x-=dx/cam.z;cam.y-=dy/cam.z;vx=dx;vy=dy;segura()}}else if(PT.size==2){const[a,b]=[...PT.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pin&&G.fase=='jogo')zoomAt((a[0]+b[0])/2,(a[1]+b[1])/2,d/pin);pin=d}});
-const up=e=>{if(!PT.has(e.pointerId))return;PT.delete(e.pointerId);pin=0;if(e.type=='pointerup'&&mov<=(e.pointerType=='mouse'?5:12)&&PT.size==0)G.dedo(e.clientX,e.clientY,e.pointerType!='mouse')};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+const up=e=>{if(!PT.has(e.pointerId))return;PT.delete(e.pointerId);pin=0;if(e.type=='pointerup'&&mov<=(e.pointerType=='mouse'?5:12)&&PT.size==0)G.dedo(e.clientX,e.clientY,e.pointerType!='mouse')};cv.addEventListener('pointerup',up);cv.addEventListener('touchend',e=>{if(e.cancelable)e.preventDefault()},{passive:false});cv.addEventListener('pointercancel',up);
 cv.addEventListener('wheel',e=>{e.preventDefault();if(G.fase=='jogo')zoomAt(e.clientX,e.clientY,Math.exp(-e.deltaY*.0014))},{passive:false});
-G.dedo=(x,y,big)=>{if(G.fase!='jogo'&&G.fase!='festa')return;const[a,b]=G.mundo(x,y),o=G.pick(a,b,(big?15:5)/cam.z);G.aoTocar(o,a,b)};
+G.dedo=(x,y,big)=>{if(G.fase!='jogo'&&G.fase!='festa')return;const[a,b]=G.mundo(x,y);let o=G.pick(a,b,(big?15:5)/cam.z);if(G.marca&&!(o&&(o.item||o.guarda&&hits(o,a,b,1.5)))){let e=o;if(o&&o.guarda)for(let i=G.O.length-1;i>=0;i--)if(!G.O[i].hid&&!G.O[i].mudo&&hits(G.O[i],a,b,1.5)){e=G.O[i];break}o=G.marca(a,b,e)||o}G.aoTocar(o,a,b)};
 
 const WEB=location.protocol!='file:'&&(window.AudioContext||window.webkitAudioContext),S={},LP={},PULSO=new Set(['roda-tambor']);let ac=null,bus=null;
 
@@ -84,8 +87,8 @@ const draw=dt=>{const l=G.luz,f=G.noite||0;
 const tick=now=>{requestAnimationFrame(tick);if(G.pausa)return;const dt=Math.min(.05,(now-last)/1000||0);last=now;const s0=performance.now();G.t+=dt;
  if(goal){goal.t+=dt/goal.d;const u=Math.min(1,goal.t),e=u*u*(3-2*u);cam.x=goal.x0+(goal.x-goal.x0)*e;cam.y=goal.y0+(goal.y-goal.y0)*e;cam.z=goal.z0*Math.pow(goal.z/goal.z0,e);if(u>=1)goal=null;segura()}else if(!PT.size&&(Math.abs(vx)+Math.abs(vy)>.3)){cam.x-=vx/cam.z;cam.y-=vy/cam.z;vx*=.9;vy*=.9;segura()}
  for(const f of G.passo)f(dt);fundos(dt);
- draw(dt);ms+=(performance.now()-s0-ms)*.05;G.ms=ms};
+ if(!G.parada)draw(dt);ms+=(performance.now()-s0-ms)*.05;G.ms=ms};
 
-G.retrato=(w,h,x,y,z)=>{const v={...cam};D=1;W=cv.width=w;H=cv.height=h;Object.assign(cam,{x,y,z});draw(0);const r=document.createElement('canvas');r.width=w;r.height=h;r.getContext('2d').drawImage(cv,0,0);Object.assign(cam,v);G.fit();draw(0);return r};
+G.retrato=(w,h,x,y,z)=>{const v={...cam};D=1;W=cv.width=w;H=cv.height=h;Object.assign(cam,{x,y,z});G.pose=1;draw(0);G.pose=0;const r=document.createElement('canvas');r.width=w;r.height=h;r.getContext('2d').drawImage(cv,0,0);Object.assign(cam,v);G.fit();draw(0);return r};
 G.start=()=>{addEventListener('resize',G.fit);G.fit();G.inteiro(.01);requestAnimationFrame(tick)};G.small=small;G.key=key;
 })();
