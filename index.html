@@ -121,10 +121,13 @@ function red(){var j=$('jo'),t=T(),a;if(cur!='kick'){a=out(U[cur],'t',t.fo[cur])
 function watchFor(n){clearTimeout(tm);if(!store('w')||n>40)return;post({me:1}).then(function(r){if(r.person){who=r.person;step='here';red();return}if(n>=0)tm=setTimeout(function(){watchFor(n+1)},15e3);else red()})}
 function say(x){var n=$('no');n.hidden=false;n.textContent=x;clearTimeout(say.t);say.t=setTimeout(sign,4000)}
 function sign(){$('wt').placeholder=T().wt;var on=!!store('w'),n=$('no');$('li').hidden=on;$('wf').hidden=!on;n.hidden=!on;if(on){n.replaceChildren(T().as+name+' · ');var b=el('button','',T().out);b.type='button';b.onclick=function(){store('w',null);store('name',null);clearTimeout(tm);step='';who='';sign();red()};n.append(b)}else red()}
-function login(e){e.preventDefault();count('w-join');var n=Array.from(crypto.getRandomValues(new Uint8Array(12)),function(x){return x.toString(16).padStart(2,'0')}).join('');store('n',n);location.href=API+'oauth?login=kick&back='+BACK+'&n='+n}
+function login(e){if(e){e.preventDefault();count('w-join');if(app&&!ios)return real()}var n=Array.from(crypto.getRandomValues(new Uint8Array(12)),function(x){return x.toString(16).padStart(2,'0')}).join('');store('n',n);location.href=API+'oauth?login=kick&back='+BACK+'&n='+n}
 /* Instagram's and TikTok's own browser: Google refuses its sign-in there, so the page offers the real browser */
 var app=/Instagram|FBAN|FBAV|musical_ly|TikTok|Bytedance/i.test(ua),ios=/iPhone|iPad|iPod/i.test(ua);
-function inapp(){if(!app)return;var u=host+location.pathname+location.search;$('ia').hidden=false;$('iat').textContent=T().ia+(ios?' '+T().ii:'');$('iab').hidden=ios;$('iab').textContent=T().ib;$('iab').href='intent://'+u+'#Intent;scheme=https;S.browser_fallback_url='+encodeURIComponent('https://'+u)+';end'}
+/* the red button there, on Android: the same page in the real browser, which goes straight on to Kick (go=1). If no browser opens, it goes on right here, as before */
+function intent(u){return'intent://'+u+'#Intent;scheme=https;S.browser_fallback_url='+encodeURIComponent('https://'+u)+';end'}
+function real(){var t=setTimeout(function(){if(!document.hidden)login()},2500);document.addEventListener('visibilitychange',function(){if(document.hidden)clearTimeout(t)},{once:true});location.href=intent(host+location.pathname+'?go=1&s='+encodeURIComponent(src)+'&l='+d.dataset.l)}
+function inapp(){if(!app)return;var u=host+location.pathname+location.search;$('ia').hidden=false;$('iat').textContent=T().ia+(ios?' '+T().ii:'');$('iab').hidden=ios;$('iab').textContent=T().ib;$('iab').href=intent(u)}
 /* is there a picture right now? The village's own note says who runs it: the stream page, or the hidden copy while the stream is off (functions/watch). No answer = as if live */
 function look(){if(document.hidden)return;fetch(API+'watch?on').then(function(r){return r.json()}).then(function(j){var o=j.on===false;if(o==dark)return;dark=o;$('w').classList.toggle('off',o);if(!o)yt=null;player();if(!o&&cur=='youtube')ytid()}).catch(function(){})}
 function pick(p){if(p==cur)return;if(cur)count('w-'+(p=='kick'?'kk':p=='twitch'?'tw':'yt'));cur=p;document.querySelectorAll('.sw button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.p==p)});$('wh').hidden=p=='youtube'/* never beside an invitation to subscribe (YouTube's rules) */;player();chat();red();
@@ -144,6 +147,7 @@ document.querySelectorAll('.sw button').forEach(function(b){b.onclick=function()
 $('sn').onclick=function(){loud=!loud;if(loud)count('w-sound');player()};$('li').onclick=login;
 var busy=0;$('wf').onsubmit=function(e){e.preventDefault();var i=$('wt'),t=i.value.trim();if(!t||busy)return;busy=1;post({text:t}).then(function(j){busy=0;if(j.ok){i.value='';say(T().sent)}else say(T()[j.error]||T().bad);i.focus()})};
 src=q.get('s')||store('s')||'site';store('s',src);count(back?'w-in':'w-open');pick('kick');look();setInterval(look,120e3);document.addEventListener('visibilitychange',look);sign();if(back||store('w'))watchFor(-1);if(bad&&bad!='cancel')say(T().no);
+if(q.get('go')){q.delete('go');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:''));if(!store('w')&&!bad)login()}
 var still=matchMedia('(prefers-reduced-motion:reduce)').matches,V=document.querySelectorAll('main video');
 if('IntersectionObserver' in window&&!still){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.play().catch(function(){});else e.target.pause()})},{rootMargin:'100px'});V.forEach(function(v){o.observe(v)})}
 })();
